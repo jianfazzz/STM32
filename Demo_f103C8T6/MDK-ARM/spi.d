@@ -1,58 +1,35 @@
-.\spi.o: ..\system\Spi\Spi.c
-.\spi.o: ../Core/Inc/main.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
-.\spi.o: ../Core/Inc/stm32f1xx_hal_conf.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h
-.\spi.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f1xx.h
-.\spi.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h
-.\spi.o: ../Drivers/CMSIS/Include/core_cm3.h
-.\spi.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-.\spi.o: ../Drivers/CMSIS/Include/cmsis_version.h
-.\spi.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
-.\spi.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
-.\spi.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-.\spi.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_exti.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma_ex.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_cortex.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc_ex.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_iwdg.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h
-.\spi.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
-.\spi.o: ..\system\Sys\sys.h
-.\spi.o: ..\system\Iic\iic.h
-.\spi.o: ../Core/Inc/main.h
-.\spi.o: ..\system\Spi\spi.h
-.\spi.o: ..\system\Spi\spi.h
-.\spi.o: ..\system\Adc\adc.h
-.\spi.o: ..\system\timer\timer.h
-.\spi.o: ..\system\Usart\usart.h
-.\spi.o: ..\system\wdg\wdg.h
-.\spi.o: ..\system\Delay\delay.h
-.\spi.o: ..\system\init\init.h
-.\spi.o: ..\system\algorithm\algo.h
-.\spi.o: ..\system\Flash\flash.h
-.\spi.o: ..\system\keypad\keypad.h
-.\spi.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
-.\spi.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
-.\spi.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
-.\spi.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
-.\spi.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\math.h
-.\spi.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\float.h
-.\spi.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
-.\spi.o: ..\Show\SD1306\SD1306.h
-.\spi.o: ..\Hardware\esp8266\esp8266.h
-.\spi.o: ..\Hardware\hc_sr04\HC_SR04.h
+./spi.o: ../system/Spi/Spi.c ../Core/Inc\main.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal.h \
+  ../Core/Inc\stm32f1xx_hal_conf.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_rcc.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h \
+  ../Drivers/CMSIS/Device/ST/STM32F1xx/Include\stm32f1xx.h \
+  ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h \
+  ../Drivers/CMSIS/Include\core_cm3.h \
+  ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_gpio.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_exti.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_dma.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_cortex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_adc.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_flash.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_iwdg.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_pwr.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_spi.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_tim.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_uart.h \
+  ../system/Sys\sys.h ../system/Iic\iic.h ../system/Spi\spi.h \
+  ../system/Spi/spi.h ../system/Adc\adc.h ../system/timer\timer.h \
+  ../system/Usart\usart.h ../system/wdg\wdg.h ../system/Delay\delay.h \
+  ../system/init\init.h ../system/algorithm\algo.h \
+  ../system/Flash\flash.h ../system/keypad\keypad.h \
+  ../Show/SD1306\SD1306.h ../Hardware/ESP8266\esp8266.h \
+  ../Hardware/MQ-LEVEL\mqile.h ../Hardware/SUDHUMI-LEVEL\sudhumile.h \
+  ../Hardware/DHT11\dht11.h ../Hardware/motors\motors.h

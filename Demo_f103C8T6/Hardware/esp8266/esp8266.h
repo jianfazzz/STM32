@@ -26,19 +26,19 @@ void UsartSendReceiveData(void);
 void UsartReceive(void);
 u16 ReceiveData_(unsigned char *dataPtr,const char *name);
 void ESP8266_Sendmessage(uint16_t value);
-/*ONENET*/
+///*ONENET*/
 
-void Onenet_Init(void);
-int ESP8266_MQTTSend(uint8_t temperature, uint8_t hum,float tempMax, uint8_t humMax);
-void ESP8266_Get_information(void);
-void ESP8266_FeedByte(uint8_t ch);
-void ESP8266_ProcessPending(void);
-void ProcessMQTTURC(const char *urc_line);
+//void Onenet_Init(void);
+//int ESP8266_MQTTSend(uint8_t temperature, uint8_t hum,float tempMax, uint8_t humMax);
+//void ESP8266_Get_information(void);
+//void ESP8266_FeedByte(uint8_t ch);
+//void ESP8266_ProcessPending(void);
+//void ProcessMQTTURC(const char *urc_line);
 
-char ESP8266_OneNet_Init(void);
-_Bool ESP8266_WaitRecive(uint16_t *received_len); 
-int contains_substring(const u8 *main_string, const char *substring);
-float ESP8266_Get_data(const char *substring);  
-int ESP8266_Get_state(void);
-int ESP8266_Get(const char *res1, const char *res2);
+//char ESP8266_OneNet_Init(void);
+//_Bool ESP8266_WaitRecive(uint16_t *received_len); 
+//int contains_substring(const u8 *main_string, const char *substring);
+//float ESP8266_Get_data(const char *substring);  
+//int ESP8266_Get_state(void);
+//int ESP8266_Get(const char *res1, const char *res2);
 #endif

@@ -262,7 +262,11 @@ void KeyPress(uint8_t keycode)
 
     }
 }
-
+//		/*矩阵键盘，显示键值*/
+//		uint8_t raw = Keypad_Scan();              // 原始物理编号
+//		uint8_t mapped = MapRawToKeypad(raw);     // 映射后的逻辑键
+//		sprintf(display, "raw:%2d map:%2d ", raw, mapped);
+//		OLED_ShowStr(0, 4, (uint8_t*)display, 2, 0);
 #endif
 #if(button_Set)
 
@@ -313,7 +317,11 @@ void KEY_Init(void)
 }
 
 
-uint8_t keyNum[4],setn = 0;
+
+uint8_t keyNum[4],setn = 0 ,warningFlag, mode = 0;//mode=0:自动||||mode=1:手动
+
+uint8_t rain,temperature,hum,smoke,tempMax=35,humMax=60,smokeMax=30,rainMax=50;
+uint8_t djflag=0;
 
 void KeyScanHandle(void)  //按键扫描
 {
@@ -322,14 +330,19 @@ void KeyScanHandle(void)  //按键扫描
 		HAL_Delay(50);
 		if(keyNum[0] == 1)
 		{
-			setn ++;
-			if(setn <= 5)
-			{
-				OLED_CLS();//清屏
-				DISplaysetvalue();
+			if(mode){
+				djflag=1;
 			}else{
-				setn = 1;
-				OLED_CLS();    //清屏
+				setn ++;
+				if(setn <= 3)
+				{
+					OLED_CLS();//清屏
+					DISplaysetvalue();
+				}else{
+					setn = 1;
+					OLED_CLS();    //清屏
+				}
+				
 			}
 			keyNum[0] = 0;
 		}
@@ -339,7 +352,9 @@ void KeyScanHandle(void)  //按键扫描
 		HAL_Delay(50);
 		if(keyNum[1] == 1)
 		{
-			if(setn == 2 && tempMax < 99)tempMax++;			
+			if(setn == 1){djflag = 0;}				
+			if(setn == 2 && rainMax < 99)rainMax++;		
+			if(setn == 3 && smokeMax < 99)smokeMax++;			
 			DISplaysetvalue();   //显示设置值
 			keyNum[1] = 0;
 		}
@@ -349,8 +364,9 @@ void KeyScanHandle(void)  //按键扫描
 		HAL_Delay(50);
 		if(keyNum[2] == 1)
 		{
-//			if(setn == 1 )fuz=!fuz;		
-			if(setn == 2 && tempMax > 0)tempMax--;
+			if(setn == 1){mode = !mode;}	
+			if(setn == 2 && rainMax > 0)rainMax--;			
+			if(setn == 3 && smokeMax > 0)smokeMax--;	
 			DISplaysetvalue();
 				keyNum[2] = 0;
 		}
@@ -384,199 +400,101 @@ void KeyScan(void)//获取当前按键值
 
 #endif	
 
-uint16_t distanceMin = 20,dis;
-float distance_filtered = 0.0f;
-
-u8 mode = 0,warningFlag = 0;
-uint8_t temperature=50,hum=60;
-float tempMax = 35.5;
-uint8_t humMax = 60;
-uint16_t turll,fuz=0;
 char display[16];//显示存储数组
 
 u8 i;
 _Array ch2onum={{0},0};
 _Array ch2onum1={{0},0};
 _Array ch2onum2={{0},0};
+
 void Display(void)
 {
-
+		DHT11_ReadData(&dht11_dev1,&temperature,&hum);
+		smoke = Get_MQseries_level();	
+		rain = Get_Sudhumidity_level();
 	
+		for(i=0;i<3;i++)OLED_ShowCN(i*16+0,0,i+0,0);//显示中文：温湿度
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+0,2,i+3,0);//显示中文：雨量
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+0,4,i+5,0);//显示中文：烟雾
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+0,6,i+7,0);//显示中文：窗户
+		OLED_ShowChar(32,6,':',2,0);
 	
-//	  /*PM2.5，替换dustle.c*/
-//		float pm25 = Get_dustlevel();
-//		sprintf(display,"%.0f ug/m3 ",pm25);
-//		OLED_ShowStr(0,4,(uint8_t *)display,2,0);
-	
-	
-	
-	
-	
-//		/*AIR780EX，收固定短信，发短信，替换.c  .h文件，串口缓冲增大*/
-//		AIR780_Receivedata();//接收	
-//		i++;
-//		if(i>255){
-//			i=0;
-//		}
-//		sprintf(display,"%d  ",i);
-//		OLED_ShowStr(0,4,(uint8_t *)display,2,0);
-
-	
-	
-	
-
-	
-//		/*JW01，检测CO2，更改usart.c，上电需要预热2到5分钟*/
-//		uint16_t co2 = _Wavefiltering(CO2, &ch2onum, 20);				
-//		if(UART3_Rx_cnt>255)UART3_Rx_cnt=0;	
-//		sprintf(display,"co2:%03dppm ",co2);
-//		OLED_ShowStr(0,0,(uint8_t *)display,2,0);
+		if(PWM1_Val==5){
+			for(i=0;i<1;i++)OLED_ShowCN(i*16+40,6,i+9,0);//显示中文：关				
+		}else{
+			for(i=0;i<1;i++)OLED_ShowCN(i*16+40,6,i+10,0);//显示中文：开	
+		}		
 		
-	
-	
-	
-	
-//		/*TVOC三合一，更改usart.c*/
-//		uint16_t co2 = _Wavefiltering(CO2, &ch2onum, 20)* 0.1 ;		
-//		float hcho = _Wavefiltering(HCHO, &ch2onum1, 20) * 0.001;		
-//		uint16_t voc = _Wavefiltering(VOC, &ch2onum2, 20)* 0.01 ;			
-//		if(UART3_Rx_cnt>255)UART3_Rx_cnt=0;	
-//		sprintf(display,"co2:%03dppm ",co2);
-//		OLED_ShowStr(0,0,(uint8_t *)display,2,0);
-//		
-//		sprintf(display,"hcho:%.2f mg/m3 ",hcho);
-//		OLED_ShowStr(0,2,(uint8_t *)display,2,0);	
-//		
-//		sprintf(display,"voc:%2dg/mol ",voc);
-//		OLED_ShowStr(0,4,(uint8_t *)display,2,0);
-	
-	
-	
-	
-	
-//		/*220V电压电流，更改usart.c,hlw8032.c*/
-//		float voltage, current_A, power_W;	
-//		if (HLW8032_DataReady) {
-//				HLW8032_DataReady = 0;               // 清除标志	
-//				uint16_t pf;		
-//				HLW8032_GetData(&voltage, &current_A, &power_W, &pf);
-//		}
-//		
-//		sprintf(display,"V:%.2fV  ",voltage);
-//		OLED_ShowStr(0, 0,(uint8_t *)display, 2,0);		
-//		sprintf(display,"C:%.3fA  ",current_A);
-//		OLED_ShowStr(0, 2,(uint8_t *)display, 2,0);	
-//		sprintf(display,"P:%.2fW ",power_W);
-//		OLED_ShowStr(0, 4,(uint8_t *)display, 2,0);	
-
-
-
-
-	
-//		/*矩阵键盘，显示键值*/
-//		uint8_t raw = Keypad_Scan();              // 原始物理编号
-//		uint8_t mapped = MapRawToKeypad(raw);     // 映射后的逻辑键
-//		sprintf(display, "raw:%2d map:%2d ", raw, mapped);
-//		OLED_ShowStr(0, 4, (uint8_t*)display, 2, 0);
+		if(mode==1){
+			for(i=0;i<2;i++)OLED_ShowCN(i*16+96,6,i+11,0);//显示中文：手动				
+		}else{
+			for(i=0;i<2;i++)OLED_ShowCN(i*16+96,6,i+13,0);//显示中文：自动	
+		}			
+		sprintf(display,":%02d",temperature);
+		OLED_ShowStr(48,0,(uint8_t *)display,2,0);
+		OLED_ShowCentigrade(72,0);
 		
+		sprintf(display,"%02d%%",hum);
+		OLED_ShowStr(88,0,(uint8_t *)display,2,0);
 	
+		sprintf(display,":%02d%%",rain);
+		OLED_ShowStr(32,2,(uint8_t *)display,2,0);
 	
-	
-	
-//		/*电压电流，替换ina219.c*/
-//		uint16_t cur = INA219_ReadCurrent_mA(INA219_ADDRESS);     //获取电流
-//	  uint16_t vol = INA219_ReadBusVoltage(INA219_ADDRESS); 		 //获取电压
-//	  uint16_t pow = INA219_Readwatt(INA219_ADDRESS); 		 //获取功率
-//		sprintf(display,"V:%dmV  ",vol);
-//		OLED_ShowStr(0, 0,(uint8_t *)display, 2,0);
-	
-//		sprintf(display,"C:%dmA  ",cur);
-//		OLED_ShowStr(0, 2,(uint8_t *)display, 2,0);
-
-//		sprintf(display,"P:%dmW  ",pow);
-//		OLED_ShowStr(0, 4,(uint8_t *)display, 2,0);
-	
-	
-	
-	
-	
-//		/*温度上电85，替换ds18b20.c*/
-//	  uint8_t	temperature = DS18B20_Get_Temp()/10;
-//	  sprintf(display,"T:%02d",temperature);
-//		OLED_ShowStr(0, 0,(uint8_t *)display, 2,0);
-//		OLED_ShowCentigrade(32,0);	`
-//	
-
-		/*超声波，main.c中断,HC_SR04.c，time.c,ECHO引脚固定为A6*/
-    u8 i; 	
-    static uint32_t last_tick = 0;
-    static uint32_t measure_timeout = 0;
-		static uint32_t timeout_tick = 0;  
+		sprintf(display,":%02d%%",smoke);
+		OLED_ShowStr(32,4,(uint8_t *)display,2,0);
 		
-    if (HAL_GetTick() - last_tick >= 100) {
-        last_tick = HAL_GetTick();
-        HCSR04_StartMeasure();
-    }
-		
-    if (hc_sr04_data.busy) {
-        if (timeout_tick == 0) timeout_tick = HAL_GetTick();
-        else if (HAL_GetTick() - timeout_tick > 40) {
-            hc_sr04_data.busy = 0;        // 强制清零
-            timeout_tick = 0;
-        }
-    } else {
-        timeout_tick = 0;
-    }
-		
-    if (HCSR04_IsDataReady()) {
-        float new_dist = HCSR04_GetDistance();
-        if (new_dist >= 0) {
-						distance_filtered = 0.3f * new_dist + 0.7f * distance_filtered;
-						dis = (uint16_t)distance_filtered;
-        }
-    }
-    sprintf(display, "G:%02dcm ", dis);
-    OLED_ShowStr(0, 2, (u8 *)display, 2, 0);
-	
-
-
-		
-		
-
-//		/*浑浊度，不能用uint8_t,改为uint16_t或float*/
-//		uint16_t tur = Get_turbidty_level();
-//		sprintf(display,"tur:%03d  ",tur);
-//		OLED_ShowStr(0, 2,(uint8_t *)display, 2,0);			
-
-
-		
-		
-
-//		/*分贝，替换noile.c*/
-//		uint8_t noile = Get_noise_level();
-//		sprintf(display,"noile:%03d%%",noile);
-//		OLED_ShowStr(0, 2,(uint8_t *)display, 2,0);	
-		
-	
-	
-	
-	
-	
-//		if(num1 == 0)
-//		{
-//			OLED_ShowStr(95,6,(u8 *)"wait",2,0);
-//		}else{
-//			OLED_ShowStr(95,6,(u8 *)" OK ",2,0);
-//		}			
+		if(rain > rainMax)			OLED_ShowStr(40,4,(uint8_t *)"    ",2,0);	
+		if(smoke > smokeMax)			OLED_ShowStr(40,4,(uint8_t *)"    ",2,0);	
 }
 
 void DISplaysetvalue(void)
 {
-
+	if(setn == 2) 
+	{
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+13,0,i+15,0);//显示中文：设置
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+48,0,i+3,0);//显示中文：雨量
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+80,0,i+17,0);//显示中文：上限	
+		sprintf(display,"%02d%%",rainMax); 
+		OLED_ShowStr(56, 3,(uint8_t *)display, 2,0);	
+	} 
+	if(setn == 3) 
+	{
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+13,0,i+15,0);//显示中文：设置
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+48,0,i+5,0);//显示中文：烟雾
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+80,0,i+17,0);//显示中文：上限		
+		sprintf(display,"%02d%%",smokeMax); 
+		OLED_ShowStr(56, 3,(uint8_t *)display, 2,0);	
+	}
 }
 
 void CotorFun(void)
 {	
+	if(rain > rainMax || smoke > smokeMax  )
+	{
+		BEEP_DOING();
+		warningFlag = rain > rainMax       ? warningFlag | (1 << 0) : warningFlag & ~(1 << 0);
+		warningFlag = smoke > smokeMax     ? warningFlag | (1 << 1) : warningFlag & ~(1 << 1);
+	}else{
+		warningFlag = 0;
+	}
+		
+	if(mode){
+		if(djflag){
+			PWM_Val=15;//开窗
+		}else{
+			PWM_Val=5;//关窗
+		}
+	}else{
+		if(rain>rainMax){
+			PWM_Val=5;//关窗
+		}
+		
+		if(smoke > smokeMax||HW==1){
+			PWM_Val=15;//开窗
+		}			
+	}
 
+	
+	
 }
 

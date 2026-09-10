@@ -81,10 +81,15 @@ void KeyPress(uint8_t keycode);
 #define KEY3_GPIO_PIN                   GPIO_PIN_15
 #define KEY3_GPIO_CLK_ENABLE()          do{ __HAL_RCC_GPIOB_CLK_ENABLE(); }while(0)
 
+#define HW_GPIO_PORT                 		 GPIOA
+#define HW_GPIO_PIN                  		 GPIO_PIN_0
+#define HW_GPIO_CLK_ENABLE()         		 do{ __HAL_RCC_GPIOA_CLK_ENABLE(); }while(0)
+
 #define KEY0        HAL_GPIO_ReadPin(KEY0_GPIO_PORT, KEY0_GPIO_PIN)
 #define KEY1        HAL_GPIO_ReadPin(KEY1_GPIO_PORT, KEY1_GPIO_PIN)
 #define KEY2        HAL_GPIO_ReadPin(KEY2_GPIO_PORT, KEY2_GPIO_PIN)
 #define KEY3        HAL_GPIO_ReadPin(KEY3_GPIO_PORT, KEY3_GPIO_PIN)
+#define HW        	HAL_GPIO_ReadPin(HW_GPIO_PORT, HW_GPIO_PIN)
 
 #define KEY0_PRES    1
 #define KEY1_PRES    2
@@ -98,10 +103,12 @@ void Display(void);
 void DISplaysetvalue(void);
 void CotorFun(void);
 
-extern uint8_t temperature,hum;
-extern float tempMax;
-extern uint8_t humMax;
 
+extern uint8_t keyNum[4],setn, mode,warningFlag;
+
+
+extern uint8_t rain,temperature,hum,smoke,tempMax,humMax,smokeMax,rainMax;
+extern uint8_t djflag;
 #endif
 
 

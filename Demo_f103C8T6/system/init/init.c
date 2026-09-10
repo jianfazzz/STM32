@@ -122,29 +122,18 @@ void BuzzerRingsNum(u8 num)//蜂鸣器函数
 
 void MX_Hard_Init(void)
 {
-		delay_ms(500);
+		delay_ms(50);
 		OLED_Init();
 		OLED_CLS();	
-		KEY_Init();      //初始化选择，键盘扫描or单个按键
+	
+		KEY_Init();      
 		GPIO_RELAY_Init();
-//		GPIO_BEEP_Init();
+		GPIO_BEEP_Init();
 
+		DHT11_GlobalInit();
+		ESP8266_Init();
+		MOTORS_FOOD_Init();
 	
-//		INA219a_Init();	
-//		DS18B20_Init();
-//		HCSR04_Init();
-//		JQ8900_Init();
-//		GPIO_EXTI_Init();//中断初始化	
-//		TCS3200_Init(&tcs);
-	
-		OLED_ShowStr(16,3,(uint8_t *)"linking...",2,0);	
-		Onenet_Init();
-//		HC05_Init();
-//		tx510_init();	
-//		HLW8032_Init(&UART3_Handler);
-//		initair780();//初始化
-
-//		OneNET_MQTT_Init();
 		OLED_CLS();
 
 	

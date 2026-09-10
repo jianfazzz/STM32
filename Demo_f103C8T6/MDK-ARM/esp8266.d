@@ -6,14 +6,8 @@
   ../Drivers/CMSIS/Device/ST/STM32F1xx/Include\stm32f1xx.h \
   ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h \
   ../Drivers/CMSIS/Include\core_cm3.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdint.h \
-  ../Drivers/CMSIS/Include/cmsis_version.h \
-  ../Drivers/CMSIS/Include/cmsis_compiler.h \
-  ../Drivers/CMSIS/Include/cmsis_armclang.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_compat.h \
   ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h \
   ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h \
   ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h \
   ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_gpio.h \
   ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h \
@@ -36,13 +30,6 @@
   ../system/Usart\usart.h ../system/wdg\wdg.h ../system/Delay\delay.h \
   ../system/init\init.h ../system/algorithm\algo.h \
   ../system/Flash\flash.h ../system/keypad\keypad.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\string.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdio.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdlib.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdbool.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\math.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\float.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdarg.h \
-  ../Show/SD1306\SD1306.h ../Hardware/esp8266\esp8266.h \
-  ../Hardware/Voltage_measure\volme.h ../Hardware/hc_sr04\HC_SR04.h \
-  ../Hardware/18B20\ds18b20.h ../Hardware/Ina219\ina219.h
+  ../Show/SD1306\SD1306.h ../Hardware/ESP8266\esp8266.h \
+  ../Hardware/MQ-LEVEL\mqile.h ../Hardware/SUDHUMI-LEVEL\sudhumile.h \
+  ../Hardware/DHT11\dht11.h ../Hardware/motors\motors.h

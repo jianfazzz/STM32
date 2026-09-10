@@ -41,19 +41,14 @@ int main(void)
 			#if(button_Set)	
 				KeyScanHandle();
 			#endif	
-	
-			
-			
+
 			if(setn == 1)
 			{
-//				Display();
-//				CotorFun();		
-				sprintf(display,"%.0f ug/m3 ",tempMax);
-				OLED_ShowStr(0,2,(uint8_t *)display,2,0);		
-				sprintf(display,"%d ug/m3 ",humMax);
-				OLED_ShowStr(0,4,(uint8_t *)display,2,0);			
-				ESP8266_MQTTSend(temperature, hum, tempMax, humMax);
-				ESP8266_ProcessPending();
+				Display();
+				CotorFun();	
+				UsartSendReceiveData();
+				UsartReceive();
+		
 				HAL_Delay(10);		
 			}
 			
@@ -62,12 +57,6 @@ int main(void)
 //#endif				
     }
 		
-}
-void EXTI9_5_IRQHandler(void)
-{
-    if (__HAL_GPIO_EXTI_GET_IT(ECHO_PIN) != RESET) {
-        HCSR04_Echo_IRQHandler();
-    }	
 }
 
 void Error_Handler(void)

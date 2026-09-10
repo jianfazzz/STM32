@@ -102,23 +102,23 @@ extern "C" {
 //#include "watle.h"                                        //水位
 //#include "noile.h"																				//噪声
 //#include "dustle.h"																				//pm2.5
-//#include "mqile.h"																				//MQ,系列，光敏，烟雾，空气，CO，C2H5OH
+#include "mqile.h"																				//MQ,系列，光敏，烟雾，空气，CO，C2H5OH
 //#include "turble.h"																				//浑浊度
 //#include "herle.h"                                        //
-//#include "sudhumile.h"                                    //土壤湿度，雨量
+#include "sudhumile.h"                                    //土壤湿度，雨量
 //#include "phle.h"																					//酸碱度
 //#include "presle.h"																				//压力模块
 //#include "winddir.h"                                      //风向
 //#include "windspe.h"                                      //风速
 //#include "tcs3200.h"																		  //色彩识别
-#include "HC_SR04.h"																			//超声波
+//#include "HC_SR04.h"																			//超声波
 //#include "speter.h"																				//测转速
 /*----------------------------------------------------------------------*/
 //物理量
 //#include "ds18b20.h"                                        //温度
 //#include "bmp280.h"                                         //气压
 //#include "mlx906.h"                                   			//红外温度
-//#include "dht11.h"																					//湿度
+#include "dht11.h"																					//湿度
 //#include "ATGM336H.h"																				//定位
 //#include "ds1302.h"																					//RTC
 //#include "adxl345.h"																				//加速度计
@@ -126,7 +126,7 @@ extern "C" {
 //#include "ina219.h"                                         	//电流功率
 //#include "max30102.h"                                       	//心率血氧a
 //#include "max30102_calculation.h" 														//心率血氧b
-//#include "motors.h"																						//电机
+#include "motors.h"																						//电机
 //#include "MPU6050.h"																					//陀螺仪
 //#include "JQ8900.h"																							//语音
 
@@ -177,7 +177,7 @@ extern "C" {
 
 #define  Enable_TIM1                         OFF 
 #define  Enable_TIM2                         ON 
-#define  Enable_TIM3                         OFF 
+#define  Enable_TIM3                         ON 
 #define  Enable_TIM4                         ON 
 
 #define  SPI_1                            	 OFF 	//

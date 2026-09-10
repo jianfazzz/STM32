@@ -10,8 +10,9 @@
       <TargetName>Demo_f103C8T6</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pCCUsed>5060750::V5.06 update 6 (build 750)::ARMCC</pCCUsed>
-      <uAC6>0</uAC6>
+      <pArmCC>6090000::V6.9::.\ARMCA</pArmCC>
+      <pCCUsed>6090000::V6.9::.\ARMCA</pCCUsed>
+      <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
           <Device>STM32F103C8</Device>
@@ -314,7 +315,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>1</Optim>
+            <Optim>2</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -323,7 +324,7 @@
             <PlainCh>0</PlainCh>
             <Ropi>0</Ropi>
             <Rwpi>0</Rwpi>
-            <wLevel>2</wLevel>
+            <wLevel>3</wLevel>
             <uThumb>0</uThumb>
             <uSurpInc>0</uSurpInc>
             <uC99>1</uC99>
@@ -340,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xB</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;..\system\Adc;..\system\Delay;..\system\Iic;..\system\Spi;..\system\Sys;..\system\timer;..\system\Usart;..\system\wdg;..\system\init;..\system\Flash;..\Hardware\CH2O;..\Hardware\esp8266;..\Hardware\Udp;..\Hardware\air780;..\Hardware\wind_direction;..\Hardware\wind_speed;..\Hardware\NBBC26;..\Hardware\MLX90614ESF;..\Hardware\bmp280;..\Hardware\18B20;..\Hardware\dht11;..\Hardware\hc05;..\Hardware\tcs3200;..\Hardware\Voltage_measure;..\Hardware\Current_measure;..\Show;..\Protocol\cJSON;..\Hardware\atgm336h;..\system\algorithm;..\Hardware\water_level;..\Hardware\noise_level;..\Hardware\dust_level;..\Hardware\heart_level;..\Hardware\Sudhumi_level;..\Hardware\PH_level;..\Hardware\hc_sr04;..\Hardware\ds1302;..\Hardware\rc522;..\Hardware\as608;..\Hardware\adxl345;..\Hardware\max30102;..\Hardware\hx711;..\Hardware\pressure_level;..\Hardware\motors;..\Hardware\rays_level;..\Hardware\Ina219;..\Hardware\speed;..\system\keypad;..\Hardware\esp32;..\Show\LCD1602;..\Hardware\mpu6050;..\Show\SD1306;..\Hardware\jq8900;..\Hardware\turbidity_level;..\Hardware\tx510;..\Hardware\hlw8032;..\Hardware\MN316</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;..\system\Adc;..\system\Delay;..\system\Iic;..\system\Spi;..\system\Sys;..\system\timer;..\system\Usart;..\system\wdg;..\system\init;..\system\Flash;..\system\algorithm;..\system\keypad;..\Show\SD1306;..\Hardware\AIR780;..\Hardware\DHT11;..\Hardware\ESP8266;..\Hardware\motors;..\Hardware\MQ-LEVEL;..\Hardware\SUDHUMI-LEVEL</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -595,59 +596,29 @@
           <GroupName>Hardware</GroupName>
           <Files>
             <File>
-              <FileName>mn316.c</FileName>
+              <FileName>dht11.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Hardware\MN316\mn316.c</FilePath>
+              <FilePath>..\Hardware\dht11\dht11.c</FilePath>
             </File>
             <File>
-              <FileName>tx510.c</FileName>
+              <FileName>esp8266.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Hardware\tx510\tx510.c</FilePath>
+              <FilePath>..\Hardware\esp8266\esp8266.c</FilePath>
             </File>
             <File>
-              <FileName>hlw8032.c</FileName>
+              <FileName>motors.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Hardware\hlw8032\hlw8032.c</FilePath>
+              <FilePath>..\Hardware\motors\motors.c</FilePath>
             </File>
             <File>
-              <FileName>esp8266_ot.c</FileName>
+              <FileName>mqile.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Hardware\esp8266\esp8266_ot.c</FilePath>
+              <FilePath>..\Hardware\MQ-LEVEL\mqile.c</FilePath>
             </File>
             <File>
-              <FileName>noile.c</FileName>
+              <FileName>sudhumile.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Hardware\noise_level\noile.c</FilePath>
-            </File>
-            <File>
-              <FileName>dustle.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Hardware\dust_level\dustle.c</FilePath>
-            </File>
-            <File>
-              <FileName>tcs3200.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Hardware\tcs3200\tcs3200.c</FilePath>
-            </File>
-            <File>
-              <FileName>HC_SR04.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Hardware\hc_sr04\HC_SR04.c</FilePath>
-            </File>
-            <File>
-              <FileName>winddir.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Hardware\wind_direction\winddir.c</FilePath>
-            </File>
-            <File>
-              <FileName>air780.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Hardware\air780\air780.c</FilePath>
-            </File>
-            <File>
-              <FileName>esp8266_al.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Hardware\esp8266\esp8266_al.c</FilePath>
+              <FilePath>..\Hardware\SUDHUMI-LEVEL\sudhumile.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -664,8 +635,8 @@
   <RTE>
     <apis/>
     <components>
-      <component Cclass="CMSIS" Cgroup="CORE" Cvendor="ARM" Cversion="5.1.1" condition="ARMv6_7_8-M Device">
-        <package name="CMSIS" schemaVersion="1.3" url="http://www.keil.com/pack/" vendor="ARM" version="5.3.0"/>
+      <component Cclass="CMSIS" Cgroup="CORE" Cvendor="ARM" Cversion="6.1.0" condition="ARMv6_7_8-M Device">
+        <package name="CMSIS" schemaVersion="1.7.36" url="https://www.keil.com/pack/" vendor="ARM" version="6.1.0"/>
         <targetInfos>
           <targetInfo name="Demo_f103C8T6"/>
         </targetInfos>

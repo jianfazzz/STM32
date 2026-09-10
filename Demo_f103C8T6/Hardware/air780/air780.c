@@ -612,4 +612,12 @@ void test_AIR780(void)
 		AIR780_Receivedata();//接收
 	}
 	
+//		/*AIR780EX，收固定短信，发短信，替换.c  .h文件，串口缓冲增大*/
+//		AIR780_Receivedata();//接收	
+//		i++;
+//		if(i>255){
+//			i=0;
+//		}
+//		sprintf(display,"%d  ",i);
+//		OLED_ShowStr(0,4,(uint8_t *)display,2,0);
 }	

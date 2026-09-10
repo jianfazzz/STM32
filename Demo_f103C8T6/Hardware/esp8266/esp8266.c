@@ -20,6 +20,8 @@
 unsigned short esp8266_cntPre = 0;
 uint16_t timeCount1 = 0;
 bool usart_send_flag=0;
+
+uint8_t water = 0,fan = 0;
 //==========================================================
 //	函数名称：	UsartSendReceiveData
 //	函数功能：	串口1接收和发送数据
@@ -30,7 +32,7 @@ bool usart_send_flag=0;
 void UsartSendReceiveData(void)
 {
 	unsigned char *dataPtr = NULL;
-	char SEND_BUF[200];
+	char SEND_BUF[250];
 	int setValue = 0;
 
 	dataPtr = ESP8266_GetIPD(0);
@@ -47,10 +49,10 @@ void UsartSendReceiveData(void)
 
 		memset(SEND_BUF, 0, sizeof(SEND_BUF)); // 清空缓冲区
 
-		sprintf(SEND_BUF, "temperature%2d hum%2d weight%.1f mode%2d ",
-		temperature,hum,weight,mode);
+		sprintf(SEND_BUF, "temperature%02d hum%02d rain%02d smoke%02d warningFlag%02d mode%02d PWM_Val%02d",
+		temperature,hum,rain,smoke,warningFlag,mode,PWM_Val);
 
-		ESP8266_SendData((u8 *)SEND_BUF, strlen(SEND_BUF));
+		ESP8266_SendData((uint8_t *)SEND_BUF, strlen(SEND_BUF));
 		
 		ESP8266_Clear();
 	}
@@ -58,7 +60,7 @@ void UsartSendReceiveData(void)
 void UsartReceive(void)
 {
 	unsigned char *dataPtr = NULL;
-	char SEND_BUF[200];
+	char SEND_BUF[250];
 	int setValue = 0;
 		dataPtr = ESP8266_GetIPD(0);
 		if (dataPtr != NULL)
@@ -67,66 +69,27 @@ void UsartReceive(void)
 		if(setValue != NULL)
 		{
 			mode = !mode;
-		}
-		setValue = ReceiveData_(dataPtr,"weightMin:");
-		if(setValue != NULL)
-		{
-			weightMin = setValue - 1;
-		}		
-		setValue = ReceiveData_(dataPtr,"tempMax:");
-		if(setValue != NULL)
-		{
-			tempMax = setValue - 1;
-		}
-		setValue = ReceiveData_(dataPtr,"tempMin:");
-		if(setValue != NULL)
-		{
-			tempMin = setValue - 1;
-		}		
-		setValue = ReceiveData_(dataPtr,"humMax:");
-		if(setValue != NULL)
-		{
-			humMax = setValue - 1;
-		}
-		setValue = ReceiveData_(dataPtr,"humMin:");
-		if(setValue != NULL)
-		{
-			humMin = setValue - 1;
-		}
-		setValue = ReceiveData_(dataPtr,"HOUR:");
-		if(setValue != NULL)
-		{
-			HOUR = setValue - 1;
-		}
-		setValue = ReceiveData_(dataPtr,"MIN:");
-		if(setValue != NULL)
-		{
-			MIN = setValue - 1;
-		}
-		setValue = ReceiveData_(dataPtr,"SEC:");
-		if(setValue != NULL)
-		{
-			SEC = setValue - 1;
-			shi = 0;
-			fen = 0;
-			miao = 0;
-		}
-		setValue = ReceiveData_(dataPtr,"watter:");
-		if(setValue != NULL)
-		{
-			if(mode == 0)
+		}	
+		if(mode){
+			setValue = ReceiveData_(dataPtr,"djflag:");
+			if(setValue != NULL)
 			{
-				watter = !watter;
+				djflag = !djflag;
 			}
 		}
-		setValue = ReceiveData_(dataPtr,"weishi:");
+		setValue = ReceiveData_(dataPtr,"rainMax:");
 		if(setValue != NULL)
 		{
-			if(mode == 0)
-			{
-				weishi = !weishi;
-			}
+			rainMax = setValue - 1;
 		}
+		setValue = ReceiveData_(dataPtr,"smokeMax:");
+		if(setValue != NULL)
+		{
+			smokeMax = setValue - 1;
+		}
+
+
+		
 		ESP8266_Clear(); // 清空缓存
 	}
 }
@@ -178,7 +141,7 @@ _Bool ESP8266_WaitRecive(void)
 //==========================================================
 _Bool ESP8266_SendCmd(char *cmd, char *res, u16 time)
 {	
-  USART1_send((unsigned char *)cmd,strlen((const char *)cmd));
+  ESP8266_SEND((unsigned char *)cmd,strlen((const char *)cmd));
 	
 	while(time--)
 	{
@@ -214,7 +177,7 @@ void ESP8266_SendData(unsigned char *data, unsigned short len)
 	
 	ESP8266_Clear();								//清空接收缓存
 	sprintf(cmdBuf, "AT+CIPSEND=0,%d\r\n", len);		//发送命令
-	if(!ESP8266_SendCmd(cmdBuf, ">", 200))				//收到‘>’时可以发送数据
+	if(!ESP8266_SendCmd(cmdBuf, ">", 500))				//收到‘>’时可以发送数据
 	{
 			ESP8266_SEND(data , len);         //发送设备连接请求数据
 	}
@@ -321,7 +284,7 @@ u16 ReceiveData_(unsigned char *dataPtr,const char *name)
 		}
 		setvalue[i] = '\0'; // 加上结尾符
 		setValue = atoi(setvalue);
-		if (setValue >= 0 && setValue <= 999)
+		if (setValue >= 0 && setValue <= 9999)
 		{
 			return setValue + 1;
 		}
@@ -335,7 +298,7 @@ u16 ReceiveData_(unsigned char *dataPtr,const char *name)
 //	
 //		sprintf(SEND_BUF, "ch2o%2d",ch2o);
 
-//		ESP8266_SendData((u8 *)SEND_BUF, strlen(SEND_BUF));
+//		ESP8266_SendData((uint8_t *)SEND_BUF, strlen(SEND_BUF));
 //		
 //		ESP8266_Clear();
 //}	

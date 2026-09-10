@@ -358,11 +358,17 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 #endif
 
 #if(esp8266)
-    if (huart->Instance == USART1) {
-        ESP8266_FeedByte(*USART1Buf);
-        HAL_UART_Receive_IT(&UART1_Handler, (u8 *)USART1Buf, 1);
-        return;
-    }
+//    if (huart->Instance == USART1) {
+//        ESP8266_FeedByte(*USART1Buf);
+//        HAL_UART_Receive_IT(&UART1_Handler, (u8 *)USART1Buf, 1);
+//        return;
+//    }
+		if(huart->Instance==USART1){
+				U1Buffer[UART1_Rx_cnt]=*USART1Buf;
+				++UART1_Rx_cnt;
+				if(UART1_Rx_cnt>255)UART1_Rx_cnt=0;
+				HAL_UART_Receive_IT(&UART1_Handler,(u8 *)USART1Buf,1);		
+		} 
 #endif
 
 #if(JW01)
@@ -382,6 +388,8 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
         CO2 = (unsigned int)(JWBuffer[1] * 256 + JWBuffer[2]);
         HAL_UART_Receive_IT(&UART3_Handler, (u8 *)USART3Buf, 1);
     }
+	
+//		/*JW01，检测CO2，更改usart.c，上电需要预热2到5分钟*/
 //		uint16_t co2 = _Wavefiltering(CO2, &ch2onum, 20);				
 //		if(UART3_Rx_cnt>255)UART3_Rx_cnt=0;	
 //		sprintf(display,"co2:%03dppm ",co2);
@@ -429,6 +437,7 @@ if(huart->Instance == USART3)
     HAL_UART_Receive_IT(&UART3_Handler, (uint8_t *)USART3Buf, 1);
 }
 
+//		/*TVOC三合一，更改usart.c*/
 //		uint16_t co2 = _Wavefiltering(CO2, &ch2onum, 20)* 0.1 ;		
 //		float hcho = _Wavefiltering(HCHO, &ch2onum1, 20) * 0.001;		
 //		uint16_t voc = _Wavefiltering(VOC, &ch2onum2, 20)* 0.01 ;			

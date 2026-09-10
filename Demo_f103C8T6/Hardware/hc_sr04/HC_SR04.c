@@ -1,86 +1,108 @@
 #include "HC_SR04.h"
-#include "timer.h"   // 提供 GetSysTime_us()
 
-HC_SR04_Data_t hc_sr04_data = {0};
 
-// 软件微秒延时（仅用于紧急情况，推荐使用定时器触发代替）
-static void delay_us(uint32_t us) {
-    uint32_t count = us * 8;   // 粗略，可根据实际调整
-    while (count--) __NOP();
+static uint32_t hc_sr04_ticks_per_us; 
+
+
+static void DWT_Delay_us(uint32_t us)
+{
+    uint32_t start = DWT->CYCCNT;
+    uint32_t ticks = us * hc_sr04_ticks_per_us;
+    while ((DWT->CYCCNT - start) < ticks);
 }
 
-// 初始化：配置 Trig 输出，Echo 中断
-void HCSR04_Init(void) {
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-
-    // Trig 推挽输出
-    GPIO_InitStruct.Pin = TRIG_PIN;
-    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-    HAL_GPIO_Init(TRIG_PORT, &GPIO_InitStruct);
-
-    // Echo 双边沿中断输入
-    GPIO_InitStruct.Pin = ECHO_PIN;
-    GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
-    GPIO_InitStruct.Pull = GPIO_PULLDOWN;
-    HAL_GPIO_Init(ECHO_PORT, &GPIO_InitStruct);
-
-    // 设置中断优先级（与红外共用 EXTI9_5，统一为最高优先级0）
-    HAL_NVIC_SetPriority(EXTI9_5_IRQn, 0, 0);
-    HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);
-
-    // 确保 Trig 初始为低
-    HAL_GPIO_WritePin(TRIG_PORT, TRIG_PIN, GPIO_PIN_RESET);
-
-    hc_sr04_data.busy = 0;
-    hc_sr04_data.new_data = 0;
+static uint32_t DWT_GetElapsedUs(uint32_t start_tick)
+{
+    return (DWT->CYCCNT - start_tick) / hc_sr04_ticks_per_us;
 }
 
-// 启动一次测量（带忙保护）
-void HCSR04_StartMeasure(void) {
-    if (hc_sr04_data.busy) return;   // 正在测量中，跳过本次触发
 
-    hc_sr04_data.busy = 1;
-    hc_sr04_data.new_data = 0;       // 清除旧标志
+void HC_SR04_Init(void)
+{
+		GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-    // 产生 10~20us 高脉冲（若系统有精确延时，可用 HAL_Delay 10us 替代，但需确保微秒级）
-    HAL_GPIO_WritePin(TRIG_PORT, TRIG_PIN, GPIO_PIN_SET);
-    delay_us(15);
-    HAL_GPIO_WritePin(TRIG_PORT, TRIG_PIN, GPIO_PIN_RESET);
+		__HAL_RCC_GPIOA_CLK_ENABLE();
+
+
+		HAL_GPIO_WritePin(GPIOA, Triq_Pin, GPIO_PIN_RESET);
+
+		GPIO_InitStruct.Pin = Triq_Pin;
+		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+		GPIO_InitStruct.Pull = GPIO_NOPULL;
+		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+		HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+
+		GPIO_InitStruct.Pin = Echo_Pin;
+		GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+		GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+		HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+		CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+		DWT->CYCCNT   = 0;
+		DWT->CTRL    |= DWT_CTRL_CYCCNTENA_Msk;
+
+
+		hc_sr04_ticks_per_us = SystemCoreClock / 1000000U;
 }
 
-uint8_t HCSR04_IsDataReady(void) {
-    return hc_sr04_data.new_data;
+void HC_SR04_Trigger(void)
+{
+
+    HAL_GPIO_WritePin(Triq_GPIO_Port, Triq_Pin, GPIO_PIN_SET);
+    DWT_Delay_us(HC_SR04_TRIGGER_PULSE_US);
+    HAL_GPIO_WritePin(Triq_GPIO_Port, Triq_Pin, GPIO_PIN_RESET);
 }
 
-float HCSR04_GetDistance(void) {
-    hc_sr04_data.new_data = 0;
-    return hc_sr04_data.distance_cm;
-}
+HC_SR04_Status_t HC_SR04_ReadPulse(uint32_t *pulse_us)
+{
+    uint32_t start_tick;
+    uint32_t elapsed = 0;
 
-// Echo 中断处理（在 EXTI9_5_IRQHandler 中调用）
-void HCSR04_Echo_IRQHandler(void) {
-    __HAL_GPIO_EXTI_CLEAR_IT(ECHO_PIN);
+    *pulse_us = 0;
 
-    if (HAL_GPIO_ReadPin(ECHO_PORT, ECHO_PIN) == GPIO_PIN_SET) {
-        // 上升沿：记录时间戳
-        hc_sr04_data.start_tick = GetSysTime_us();
-    } else {
-        // 下降沿：计算回波宽度
-        uint32_t now = GetSysTime_us();
-        uint32_t width = now - hc_sr04_data.start_tick;
-        float dist = (width * 0.0343f) / 2.0f;
-
-        // 有效性过滤
-        if (dist >= 2.0f && dist <= 400.0f) {
-            hc_sr04_data.distance_cm = dist;
-        } else {
-            hc_sr04_data.distance_cm = -1.0f;   // 无效标记
+    start_tick = DWT->CYCCNT;
+    while (HAL_GPIO_ReadPin(Echo_GPIO_Port, Echo_Pin) == GPIO_PIN_RESET)
+    {
+        elapsed = DWT_GetElapsedUs(start_tick);
+        if (elapsed > HC_SR04_TIMEOUT_US)
+        {
+            return HC_SR04_NO_ECHO;
         }
-        hc_sr04_data.busy = 0;      // 测量结束
-        hc_sr04_data.new_data = 1;
     }
+
+    start_tick = DWT->CYCCNT;
+
+    while (HAL_GPIO_ReadPin(Echo_GPIO_Port, Echo_Pin) == GPIO_PIN_SET)
+    {
+        elapsed = DWT_GetElapsedUs(start_tick);
+        if (elapsed > HC_SR04_TIMEOUT_US)
+        {
+            return HC_SR04_TIMEOUT;
+        }
+    }
+
+    *pulse_us = DWT_GetElapsedUs(start_tick);
+
+    return HC_SR04_OK;
 }
 
+HC_SR04_Status_t HC_SR04_GetDistance(float *distance_cm)
+{
+    uint32_t pulse_us;
+    HC_SR04_Status_t status;
+
+    HC_SR04_Trigger();
+
+    status = HC_SR04_ReadPulse(&pulse_us);
+    if (status != HC_SR04_OK)
+    {
+        *distance_cm = 0.0f;
+        return status;
+    }
+
+    *distance_cm = (float)pulse_us * HC_SR04_SOUND_SPEED_CM_US / 2.0f;
+
+    return HC_SR04_OK;
+}
