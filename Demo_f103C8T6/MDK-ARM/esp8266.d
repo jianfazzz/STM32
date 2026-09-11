@@ -1,4 +1,4 @@
-./esp8266.o: ../Hardware/esp8266/esp8266.c ../Core/Inc\main.h \
+./esp8266.o: ../Hardware/ESP8266/esp8266.c ../Core/Inc\main.h \
   ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal.h \
   ../Core/Inc\stm32f1xx_hal_conf.h \
   ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_rcc.h \
@@ -30,6 +30,5 @@
   ../system/Usart\usart.h ../system/wdg\wdg.h ../system/Delay\delay.h \
   ../system/init\init.h ../system/algorithm\algo.h \
   ../system/Flash\flash.h ../system/keypad\keypad.h \
-  ../Show/SD1306\SD1306.h ../Hardware/ESP8266\esp8266.h \
-  ../Hardware/MQ-LEVEL\mqile.h ../Hardware/SUDHUMI-LEVEL\sudhumile.h \
-  ../Hardware/DHT11\dht11.h ../Hardware/motors\motors.h
+  ../Show/SD1306\SD1306.h ../Hardware/esp8266\esp8266.h \
+  ../Hardware/mpu6050\MPU6050.h

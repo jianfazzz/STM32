@@ -135,38 +135,34 @@ uint32_t _Wavefiltering(uint32_t Diy, _Array* arr, u8 n)
 
 
 
-float Wavefiltering1(float Diy, Array* arr, uint8_t n)
+float Wavefiltering1(float Diy, Array* arr, u8 n)
 {
-    // 限制窗口大小不超过数组容量，且至少需要3个点才能去极值平均
-    if (n > sizeof(arr->data)/sizeof(arr->data[0]))
-        n = sizeof(arr->data)/sizeof(arr->data[0]);
-    if (n < 3)
-        return Diy;   // 窗口太小，直接返回当前值
+    float sum = 0;
+    float maxVal = arr->data[0]; // 最大值初始化为数组的第一个元素
+    float minVal = arr->data[0]; // 最小值初始化为数组的第一个元素
+    u8 i;
 
-    // 存入新数据
+    if (n <= 10)
+        n = 20;
+
     arr->data[arr->l] = Diy;
-    arr->l = (arr->l + 1) % n;
-    if (arr->count < n)
-        arr->count++;
+    (arr->l)++;
+    if (arr->l >= n)
+        arr->l = 0;
 
-    uint8_t valid = arr->count;
-    if (valid < 3)
-        return Diy;   // 数据未填满3个，不足以去极值
-
-    // 一次遍历求和、找最大值、最小值
-    float sum = 0.0f;
-    float maxVal = arr->data[0];
-    float minVal = arr->data[0];
-    for (uint8_t i = 0; i < valid; i++)
+    for (i = 0; i < n; ++i) // 循环数组累加
     {
-        float val = arr->data[i];
-        sum += val;
-        if (val > maxVal) maxVal = val;
-        if (val < minVal) minVal = val;
-    }
+        sum += arr->data[i];
 
-    // 去掉一个最大值和一个最小值后平均
-    return (sum - maxVal - minVal) / (float)(valid - 2);
+        // 更新最大值和最小值
+        if (arr->data[i] > maxVal)
+            maxVal = arr->data[i];
+        if (arr->data[i] < minVal)
+            minVal = arr->data[i];
+    }
+    sum = (sum - maxVal - minVal) / (n - 2); // 减去最大值和最小值后求平均值
+
+    return sum;
 }
 
 float Wavefiltering2(float Diy, Array* arr, u8 n, float ratio)

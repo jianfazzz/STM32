@@ -83,16 +83,13 @@ extern "C" {
 //#include "air780.h"                                       //蜂窝
 //#include "BC26.h"                                         //NBIOT 
 //#include "HC05.h"                                         //蓝牙
-//#include "mn316.h"																				//4G模块
-
 /*----------------------------------------------------------------------*/
 //协议类,串口通讯
 //#include "udp.h"                                            //上报
 //#include "rc522.h"                                          //RF_射频卡
 //#include "as608.h"																					//指纹
 //#include "ch2o.h"                                           //甲醛模块
-//#include "tx510.h"                                           //人脸识别模块
-//#include "hlw8032.h"                                          //220V电压电流
+
 
 /*----------------------------------------------------------------------*/
 //ADC,模拟
@@ -102,10 +99,10 @@ extern "C" {
 //#include "watle.h"                                        //水位
 //#include "noile.h"																				//噪声
 //#include "dustle.h"																				//pm2.5
-#include "mqile.h"																				//MQ,系列，光敏，烟雾，空气，CO，C2H5OH
+//#include "mqile.h"																				//MQ,系列，光敏，烟雾，空气，CO，C2H5OH
 //#include "turble.h"																				//浑浊度
 //#include "herle.h"                                        //
-#include "sudhumile.h"                                    //土壤湿度，雨量
+//#include "sudhumile.h"                                    //土壤湿度，雨量
 //#include "phle.h"																					//酸碱度
 //#include "presle.h"																				//压力模块
 //#include "winddir.h"                                      //风向
@@ -118,17 +115,17 @@ extern "C" {
 //#include "ds18b20.h"                                        //温度
 //#include "bmp280.h"                                         //气压
 //#include "mlx906.h"                                   			//红外温度
-#include "dht11.h"																					//湿度
+//#include "dht11.h"																					//湿度
 //#include "ATGM336H.h"																				//定位
 //#include "ds1302.h"																					//RTC
 //#include "adxl345.h"																				//加速度计
-//#include "hx711.h"																						//称重模块
-//#include "ina219.h"                                         	//电流功率
-//#include "max30102.h"                                       	//心率血氧a
-//#include "max30102_calculation.h" 														//心率血氧b
-#include "motors.h"																						//电机
-//#include "MPU6050.h"																					//陀螺仪
-//#include "JQ8900.h"																							//语音
+//#include "hx711.h"																					//称重模块
+//#include "ina219.h"                                         //电流功率
+//#include "max30102.h"                                        //心率血氧a
+//#include "max30102_calculation.h" 													 //心率血氧b
+//#include "motors.h"																					//电机
+#include "MPU6050.h"																					//陀螺仪
+//#include "JQ8900.h"																						//语音播放
 
 
 
@@ -181,10 +178,10 @@ extern "C" {
 #define  Enable_TIM4                         ON 
 
 #define  SPI_1                            	 OFF 	//
-#define  SPI_2                            	 ON 	//
+#define  SPI_2                            	 OFF 	//
 #define  SPI_3                            	 OFF 	//
-#define  Hard_SPI                         	 ON 	//
-#define  Soft_SPI                         	 OFF  //
+#define  Hard_SPI                         	 OFF 	//
+#define  Soft_SPI                         	 ON  //
 
 
 #define  Ina219              					 			OFF  	//外设
@@ -194,9 +191,8 @@ extern "C" {
 #define  sd1306s														ON   //外设   //0.96寸LED
 #define  adxl345														OFF   //外设  
 #define  max30102												  	OFF   //外设 
-#define  pcf8574												  	OFF    //外设  
-#define  mpu6050												  	OFF   //外设  
-#define  tcs3200												  	ON   //外设 
+#define  pcf8574												  	OFF    //外设  LED1602
+#define  mpu6050												  	ON   //外设  LED1602
 
 
 

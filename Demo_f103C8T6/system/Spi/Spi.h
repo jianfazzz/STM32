@@ -60,11 +60,11 @@
 #define SPI3_SCK_GPIO_CLK_ENABLE()        do{ __HAL_RCC_GPIOA_CLK_ENABLE(); }while(0)             /* PB口时钟使能 */
 
 #define SPI3_MISO_GPIO_PORT               GPIOA
-#define SPI3_MISO_GPIO_PIN                GPIO_PIN_2
+#define SPI3_MISO_GPIO_PIN                GPIO_PIN_1
 #define SPI3_MISO_GPIO_CLK_ENABLE()       do{ __HAL_RCC_GPIOA_CLK_ENABLE(); }while(0)             /* PB口时钟使能 */
 
 #define SPI3_MOSI_GPIO_PORT               GPIOA
-#define SPI3_MOSI_GPIO_PIN                GPIO_PIN_3
+#define SPI3_MOSI_GPIO_PIN                GPIO_PIN_1
 #define SPI3_MOSI_GPIO_CLK_ENABLE()       do{ __HAL_RCC_GPIOA_CLK_ENABLE(); }while(0)             /* PB口时钟使能 */
 
 											

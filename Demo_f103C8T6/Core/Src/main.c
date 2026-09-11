@@ -9,55 +9,36 @@
  ****************************************************************************************************
  */
 #include "main.h"
-extern uint8_t setn;
-extern uint8_t data_index;
+
 int main(void)
 {
 
     HAL_Init();                                 /* 初始化HAL库 */
     SystemClock_Config(RCC_PLL_MUL9);        	  /* 设置时钟, 72Mhz */
     delay_init(72);                             /* 延时初始化 */
+		HAL_Delay(10);
 		MX_IIC_Init();
     Uart_Init();   
 
-	/* 串口初始化为115200 */
-    MX_ADC_Init();															/* ADC初始化 */
-    MX_SPIx_Init();															/* SPI初始化 */
     MX_TIMx_Init();															/* 定时器初始化 */
 		MX_Hard_Init();                             /* 所有外设初始化 */ 
-	
+
 #if(WDT_RUN)	  	
   IWDG_init(IWDG_PRESCALER_64, 625*6);//4S      /* 看门狗初始化 */
 	IWDG_feed();                          				/* 喂狗 */  
 #endif	
-		char display[16];
-		setn = 1;		
+		char display_str[16];
     while (1)
     {
-			#if(key_pad_Set)	
-				Keypad_Handle();
-				KeyPress(Keypad_Scan());				
-			#endif	
-			#if(button_Set)	
-				KeyScanHandle();
-			#endif	
-
-			if(setn == 1)
-			{
-				Display();
-				CotorFun();	
-				UsartSendReceiveData();
-				UsartReceive();
-		
-				HAL_Delay(10);		
-			}
-			
-//#if(WDT_RUN)					
-//				IWDG_feed();														/* 喂狗 */ 
-//#endif				
+			Display();
+			test_MPU6050_Tilt();
+			CotorFun();		
+#if(WDT_RUN)					
+				IWDG_feed();														/* 喂狗 */ 
+#endif				
     }
-		
 }
+
 
 void Error_Handler(void)
 {

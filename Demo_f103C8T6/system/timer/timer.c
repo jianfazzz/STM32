@@ -192,7 +192,7 @@ void HAL_TIM_Base_MspInit(TIM_HandleTypeDef *htim)
 void MX_TIMx_Init(void)
 {
 //  TIM1_Init(7999,8999);  //根据时钟晶振计算准确1S触发 Tout=（8000*9000)/72M=1S
-    TIM2_Init(7199,0);   //0.01S
+    TIM2_Init(7199,0);    //以10KHz计数,定时100us，计算超声波距离
 		TIM3_Init(9999,7199);   //1S
 		TIM4_Init(7999,1000);
 }
@@ -209,7 +209,7 @@ void TIM1_IRQHandler(void)
 void TIM2_IRQHandler(void)
 {
 	HAL_TIM_IRQHandler(&htim2);
-	
+
 }
 //定时器3中断服务函数
 void TIM3_IRQHandler(void)
@@ -255,15 +255,14 @@ void timer_1_handle(void)//根据主函数，1S进入一次
 
 void timer_2_handle(void)
 {
-		timer2_flag_1=1;
-		PWM_Config();
-	
+	 timer2_flag_1=1;
 }
 
 void timer_3_handle(void)
 {
+
 			Flag_5s++;
-			if (Flag_5s > 15)
+			if (Flag_5s > 5)
 			{
 				Flag_5s = 0;
 			}

@@ -107,13 +107,12 @@ void adxl345SDALo(void)
 	  HAL_GPIO_WritePin(IICADXL345_GPIO_PORT,IICADXL345_GPIO_SDA,GPIO_PIN_RESET);
 }
 
-uint8_t max30102SDAIn(void)
+uint8_t adxl345SDAIn(void)
 {
 	  return HAL_GPIO_ReadPin(IICADXL345_GPIO_PORT,IICADXL345_GPIO_SDA);
 }
 
 #endif
-
 #if(Ina219)
 void Ina219SCLHi(void)
 {  

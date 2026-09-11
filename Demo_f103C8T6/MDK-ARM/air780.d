@@ -1,69 +1,47 @@
-.\air780.o: ..\Hardware\air780\air780.c
-.\air780.o: ../Core/Inc/main.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
-.\air780.o: ../Core/Inc/stm32f1xx_hal_conf.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h
-.\air780.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f1xx.h
-.\air780.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h
-.\air780.o: ../Drivers/CMSIS/Include/core_cm3.h
-.\air780.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-.\air780.o: ../Drivers/CMSIS/Include/cmsis_version.h
-.\air780.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
-.\air780.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
-.\air780.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-.\air780.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_exti.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma_ex.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_cortex.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc_ex.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_iwdg.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h
-.\air780.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
-.\air780.o: ..\system\Sys\sys.h
-.\air780.o: ..\system\Iic\iic.h
-.\air780.o: ../Core/Inc/main.h
-.\air780.o: ..\system\Spi\spi.h
-.\air780.o: ..\system\Spi\spi.h
-.\air780.o: ..\system\Adc\adc.h
-.\air780.o: ..\system\timer\timer.h
-.\air780.o: ..\system\Usart\usart.h
-.\air780.o: ..\system\wdg\wdg.h
-.\air780.o: ..\system\Delay\delay.h
-.\air780.o: ..\system\init\init.h
-.\air780.o: ..\system\algorithm\algo.h
-.\air780.o: ..\system\Flash\flash.h
-.\air780.o: ..\system\keypad\keypad.h
-.\air780.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
-.\air780.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
-.\air780.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
-.\air780.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
-.\air780.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\math.h
-.\air780.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\float.h
-.\air780.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
-.\air780.o: ..\Show\SD1306\SD1306.h
-.\air780.o: ..\Hardware\esp32\esp32.h
-.\air780.o: ..\Hardware\esp8266\esp8266.h
-.\air780.o: ..\Hardware\air780\air780.h
-.\air780.o: ..\Hardware\hc05\HC05.h
-.\air780.o: ..\Hardware\MN316\mn316.h
-.\air780.o: ..\Hardware\hlw8032\hlw8032.h
-.\air780.o: ..\Hardware\water_level\watle.h
-.\air780.o: ..\Hardware\noise_level\noile.h
-.\air780.o: ..\Hardware\turbidity_level\turble.h
-.\air780.o: ..\Hardware\hc_sr04\HC_SR04.h
-.\air780.o: ..\Hardware\18B20\ds18b20.h
-.\air780.o: ..\Hardware\Ina219\ina219.h
-.\air780.o: ..\Hardware\jq8900\JQ8900.h
+./air780.o: ../Hardware/air780/air780.c ../Core/Inc\main.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal.h \
+  ../Core/Inc\stm32f1xx_hal_conf.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_rcc.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h \
+  ../Drivers/CMSIS/Device/ST/STM32F1xx/Include\stm32f1xx.h \
+  ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h \
+  ../Drivers/CMSIS/Include\core_cm3.h \
+  D:\mdk\UV4\ARM\ARMCLANG\Bin\..\include\stdint.h \
+  ../Drivers/CMSIS/Include/cmsis_version.h \
+  ../Drivers/CMSIS/Include/cmsis_compiler.h \
+  ../Drivers/CMSIS/Include/cmsis_armclang.h \
+  D:\mdk\UV4\ARM\ARMCLANG\Bin\..\include\arm_compat.h \
+  ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h \
+  D:\mdk\UV4\ARM\ARMCLANG\Bin\..\include\stddef.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_gpio.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_exti.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_dma.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_cortex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_adc.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_flash.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_iwdg.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_pwr.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_spi.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_tim.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_uart.h \
+  ../system/Sys\sys.h ../system/Iic\iic.h ../system/Spi\spi.h \
+  ../system/Spi/spi.h ../system/Adc\adc.h ../system/timer\timer.h \
+  ../system/Usart\usart.h ../system/wdg\wdg.h ../system/Delay\delay.h \
+  ../system/init\init.h ../system/algorithm\algo.h \
+  ../system/Flash\flash.h ../system/keypad\keypad.h \
+  D:\mdk\UV4\ARM\ARMCLANG\Bin\..\include\string.h \
+  D:\mdk\UV4\ARM\ARMCLANG\Bin\..\include\stdio.h \
+  D:\mdk\UV4\ARM\ARMCLANG\Bin\..\include\stdlib.h \
+  D:\mdk\UV4\ARM\ARMCLANG\Bin\..\include\stdbool.h \
+  D:\mdk\UV4\ARM\ARMCLANG\Bin\..\include\math.h \
+  D:\mdk\UV4\ARM\ARMCLANG\Bin\..\include\float.h \
+  D:\mdk\UV4\ARM\ARMCLANG\Bin\..\include\stdarg.h \
+  ../Show/SD1306\SD1306.h ../Hardware/air780\air780.h \
+  ../Hardware/atgm336h\ATGM336H.h ../Hardware/mpu6050\MPU6050.h

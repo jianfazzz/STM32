@@ -30,7 +30,5 @@
   ../system/Usart\usart.h ../system/wdg\wdg.h ../system/Delay\delay.h \
   ../system/init\init.h ../system/algorithm\algo.h \
   ../system/Flash\flash.h ../system/keypad\keypad.h \
-  ../Show/SD1306\SD1306.h ../Hardware/ESP8266\esp8266.h \
-  ../Hardware/MQ-LEVEL\mqile.h ../Hardware/SUDHUMI-LEVEL\sudhumile.h \
-  ../Hardware/DHT11\dht11.h ../Hardware/motors\motors.h \
-  ../Core/Inc\stm32f1xx_it.h
+  ../Show/SD1306\SD1306.h ../Hardware/esp8266\esp8266.h \
+  ../Hardware/mpu6050\MPU6050.h ../Core/Inc\stm32f1xx_it.h

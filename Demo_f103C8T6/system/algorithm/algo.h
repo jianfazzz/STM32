@@ -4,10 +4,10 @@
 #include "main.h"
 
 
-typedef struct {
-    float data[20];   // 环形缓冲区，最大长度20
-    uint8_t l;        // 当前写指针
-    uint8_t count;    // 已存储的有效数据个数（用于未满保护）
+typedef struct
+{
+    float data[50]; // 数组滤波数据
+    char l; 				// 角标
 } Array;
 
 typedef struct

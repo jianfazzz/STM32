@@ -49,8 +49,8 @@ void UsartSendReceiveData(void)
 
 		memset(SEND_BUF, 0, sizeof(SEND_BUF)); // Çå¿Õ»º³åÇø
 
-		sprintf(SEND_BUF, "temperature%02d hum%02d rain%02d smoke%02d warningFlag%02d mode%02d PWM_Val%02d",
-		temperature,hum,rain,smoke,warningFlag,mode,PWM_Val);
+		sprintf(SEND_BUF, "mpuFlag%02d ",
+		mpuFlag);
 
 		ESP8266_SendData((uint8_t *)SEND_BUF, strlen(SEND_BUF));
 		
@@ -65,28 +65,28 @@ void UsartReceive(void)
 		dataPtr = ESP8266_GetIPD(0);
 		if (dataPtr != NULL)
 	{
-		setValue = ReceiveData_(dataPtr,"mode:");
-		if(setValue != NULL)
-		{
-			mode = !mode;
-		}	
-		if(mode){
-			setValue = ReceiveData_(dataPtr,"djflag:");
-			if(setValue != NULL)
-			{
-				djflag = !djflag;
-			}
-		}
-		setValue = ReceiveData_(dataPtr,"rainMax:");
-		if(setValue != NULL)
-		{
-			rainMax = setValue - 1;
-		}
-		setValue = ReceiveData_(dataPtr,"smokeMax:");
-		if(setValue != NULL)
-		{
-			smokeMax = setValue - 1;
-		}
+//		setValue = ReceiveData_(dataPtr,"mode:");
+//		if(setValue != NULL)
+//		{
+//			mode = !mode;
+//		}	
+//		if(mode){
+//			setValue = ReceiveData_(dataPtr,"djflag:");
+//			if(setValue != NULL)
+//			{
+//				djflag = !djflag;
+//			}
+//		}
+//		setValue = ReceiveData_(dataPtr,"rainMax:");
+//		if(setValue != NULL)
+//		{
+//			rainMax = setValue - 1;
+//		}
+//		setValue = ReceiveData_(dataPtr,"smokeMax:");
+//		if(setValue != NULL)
+//		{
+//			smokeMax = setValue - 1;
+//		}
 
 
 		

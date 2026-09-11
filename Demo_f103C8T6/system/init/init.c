@@ -57,6 +57,10 @@ void GPIO_EXTI_Init(void)
 	
 }
 
+
+
+
+
 void GPIO_RELAY_Init(void)	
 {	
 		GPIO_InitTypeDef GPIO_InitStruct;
@@ -67,27 +71,27 @@ void GPIO_RELAY_Init(void)
 		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
 		HAL_GPIO_Init(RELAY_GPIO_PORT, &GPIO_InitStruct);
 	
-
-//		RELAY1_GPIO_CLK_ENABLE();
-//		GPIO_InitStruct.Pin = RELAY1_GPIO_PIN;
-//		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-//		GPIO_InitStruct.Pull = GPIO_PULLUP;
-//		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-//		HAL_GPIO_Init(RELAY1_GPIO_PORT, &GPIO_InitStruct);
-//	
-//		RELAY2_GPIO_CLK_ENABLE();
-//		GPIO_InitStruct.Pin = RELAY2_GPIO_PIN;
-//		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-//		GPIO_InitStruct.Pull = GPIO_PULLUP;
-//		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-//		HAL_GPIO_Init(RELAY2_GPIO_PORT, &GPIO_InitStruct);
-//		
-//		RELAY3_GPIO_CLK_ENABLE();
-//		GPIO_InitStruct.Pin = RELAY3_GPIO_PIN;
-//		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-//		GPIO_InitStruct.Pull = GPIO_PULLUP;
-//		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-//		HAL_GPIO_Init(RELAY3_GPIO_PORT, &GPIO_InitStruct);
+		RELAY1_GPIO_CLK_ENABLE();
+		GPIO_InitStruct.Pin = RELAY1_GPIO_PIN;
+		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+		GPIO_InitStruct.Pull = GPIO_PULLUP;
+		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+		HAL_GPIO_Init(RELAY1_GPIO_PORT, &GPIO_InitStruct);
+	
+		RELAY2_GPIO_CLK_ENABLE();
+		GPIO_InitStruct.Pin = RELAY2_GPIO_PIN;
+		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+		GPIO_InitStruct.Pull = GPIO_PULLUP;
+		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+		HAL_GPIO_Init(RELAY2_GPIO_PORT, &GPIO_InitStruct);
+		
+		RELAY3_GPIO_CLK_ENABLE();
+		GPIO_InitStruct.Pin = RELAY3_GPIO_PIN;
+		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+		GPIO_InitStruct.Pull = GPIO_PULLUP;
+		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+		HAL_GPIO_Init(RELAY3_GPIO_PORT, &GPIO_InitStruct);
+		
 }	
 
 void GPIO_BEEP_Init(void)	
@@ -100,6 +104,7 @@ void GPIO_BEEP_Init(void)
 		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
 		HAL_GPIO_Init(BEEP_GPIO_PORT, &GPIO_InitStruct);
 }	
+
 
 void BEEP_DOING(void)
 {
@@ -120,23 +125,17 @@ void BuzzerRingsNum(u8 num)//·äÃùÆ÷º¯Êý
 		}
 }
 
+
 void MX_Hard_Init(void)
 {
-		delay_ms(50);
 		OLED_Init();
+		OLED_CLS();	  
+		GPIO_BEEP_Init();
+		InitMPU6050();
 		OLED_CLS();	
 	
-		KEY_Init();      
-		GPIO_RELAY_Init();
-		GPIO_BEEP_Init();
-
-		DHT11_GlobalInit();
-		ESP8266_Init();
-		MOTORS_FOOD_Init();
 	
-		OLED_CLS();
-
+	
+	
 	
 }	
-
-
