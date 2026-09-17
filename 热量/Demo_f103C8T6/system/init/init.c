@@ -122,10 +122,10 @@ void BuzzerRingsNum(u8 num)//蜂鸣器函数
 
 void MX_Hard_Init(void)
 {
+		HAL_Delay(50);
 		KEY_Init();      //初始化选择，键盘扫描or单个按键
-	  memset(keyNum, 0, sizeof(keyNum));  // 清零按键数组
 		GPIO_BEEP_Init();
 		HX711_Init();
-
-	
+		OLED_Init();
+		OLED_CLS();
 }	

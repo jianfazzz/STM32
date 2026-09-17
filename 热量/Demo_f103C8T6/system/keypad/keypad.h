@@ -136,15 +136,10 @@ void DISplaysetvalue(void);
 void Displaysetvalue(void);
 void CotorFun(void);
 void DisplayTime(void);//显示时间函数
-extern uint8_t key_num[4];
-extern uint8_t Key_num[4];
-extern uint8_t temp,hum,ligh,lighMax,tempMax,humMax;
+
+
 extern u8 mode,setn;
-extern uint16_t CO2Max,soil,soilMaxx;
-extern u8 clear,clearflag,CLAER,CLEARflag;
-extern float weightMax;
-extern uint8_t HOUR,MIN,SEC,weight_level;
-extern uint8_t keyNum[4];
+
 #endif
 
 

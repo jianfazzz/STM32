@@ -30,23 +30,21 @@ int main(void)
     MX_SPIx_Init();
     MX_TIMx_Init();
     MX_Hard_Init(); 
-		setn = 1;
-		OLED_CLS();
 
 #if(WDT_RUN)	  	
   IWDG_init(IWDG_PRESCALER_64, 625*6);//4S      /* 看门狗初始化 */
 	IWDG_feed();                          				/* 喂狗 */  
 #endif	
 		char display_str[16];
+		setn = 1;
     while (1)
     {
 			KeyScanHandle();
 
 				if(setn == 1)
 				{
-					Display();
-					CotorFun();	
-					
+						Display();
+						CotorFun();						
 				}	
 
 
