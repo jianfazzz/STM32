@@ -1,0 +1,8 @@
+{
+    "idf.flashType": "UART",
+    "idf.openOcdConfigs": [
+        "board/esp32s3-builtin.cfg"
+    ],
+    "idf.portWin": "COM4",
+    "cmake.sourceDirectory": "C:/Users/Lightning/Desktop/program/1_LED/LED/main"
+}

@@ -1,0 +1,15 @@
+{
+  "serial_port": "COM4",
+  "baudrate": 9600,
+  "file_path": "data.csv",
+  "data_start": "$",
+  "data_end": "#",
+  "data_separator": ",",
+  "data_columns": [
+    "是否迟到"
+  ],
+  "show_data": true,
+  "max_records": 0,
+  "save_interval": 100,
+  "max_display_rows": 1000
+}
