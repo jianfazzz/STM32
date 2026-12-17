@@ -9,62 +9,40 @@
  ****************************************************************************************************
  */
 #include "main.h"
-extern uint8_t setn;
+extern uint8_t temp,hum;
 extern uint8_t data_index;
 int main(void)
 {
 
-    HAL_Init();                                 /* 初始化HAL库 */
-    SystemClock_Config(RCC_PLL_MUL9);        	  /* 设置时钟, 72Mhz */
-    delay_init(72);                             /* 延时初始化 */
-		MX_IIC_Init();
-    Uart_Init();   
+    HAL_Init();
+    SystemClock_Config(RCC_PLL_MUL9);
+    delay_init(72);
+    MX_IIC_Init();    
+	  Uart_Init();
 
-	/* 串口初始化为115200 */
-    MX_ADC_Init();															/* ADC初始化 */
-    MX_SPIx_Init();															/* SPI初始化 */
-    MX_TIMx_Init();															/* 定时器初始化 */
-		MX_Hard_Init();                             /* 所有外设初始化 */ 
-	
-		SHT20_Init();	
+    MX_ADC_Init();
+    MX_SPIx_Init();
+    MX_TIMx_Init();
+    MX_Hard_Init(); 
+		setn = 1;
 
-		float temp, humi;
-		char display[16];
-		setn = 1;		
+		char display_str[16];
     while (1)
     {
-			#if(key_pad_Set)	
-				Keypad_Handle();
-				KeyPress(Keypad_Scan());				
-			#endif	
-			#if(button_Set)	
-				KeyScanHandle();
-			#endif	
-	
-			if(setn == 1)
+			KeyScanHandle();
+			if(setn < 6)
 			{
-				
-				SHT20_ReadTempHumi(&temp, &humi);			
-				sprintf(display,"%.1f  %.1f ",temp,humi);
-				OLED_ShowStr(0,2,(uint8_t *)display,2,0);	
-				
-//				Display();
-//				CotorFun();		
-//				sprintf(display,"%.0f ug/m3 ",tempMax);
-//				OLED_ShowStr(0,2,(uint8_t *)display,2,0);		
-//				sprintf(display,"%d ug/m3 ",humMax);
-//				OLED_ShowStr(0,4,(uint8_t *)display,2,0);			
-//				ESP8266_MQTTSend(temperature, hum, tempMax, humMax);
-//				ESP8266_ProcessPending();
-				HAL_Delay(10);		
+				if(setn == 1)
+				{
+					Display();
+					CotorFun();				
+				}	
+					DisplayTime();	
 			}
 			
-//#if(WDT_RUN)					
-//				IWDG_feed();														/* 喂狗 */ 
-//#endif				
     }
-		
 }
+
 
 void Error_Handler(void)
 {

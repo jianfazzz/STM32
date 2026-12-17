@@ -1,69 +1,47 @@
-.\jq8900.o: ..\Hardware\jq8900\JQ8900.c
-.\jq8900.o: ../Core/Inc/main.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
-.\jq8900.o: ../Core/Inc/stm32f1xx_hal_conf.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h
-.\jq8900.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f1xx.h
-.\jq8900.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h
-.\jq8900.o: ../Drivers/CMSIS/Include/core_cm3.h
-.\jq8900.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-.\jq8900.o: ../Drivers/CMSIS/Include/cmsis_version.h
-.\jq8900.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
-.\jq8900.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
-.\jq8900.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-.\jq8900.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_exti.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma_ex.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_cortex.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc_ex.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_iwdg.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h
-.\jq8900.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
-.\jq8900.o: ..\system\Sys\sys.h
-.\jq8900.o: ..\system\Iic\iic.h
-.\jq8900.o: ../Core/Inc/main.h
-.\jq8900.o: ..\system\Spi\spi.h
-.\jq8900.o: ..\system\Spi\spi.h
-.\jq8900.o: ..\system\Adc\adc.h
-.\jq8900.o: ..\system\timer\timer.h
-.\jq8900.o: ..\system\Usart\usart.h
-.\jq8900.o: ..\system\wdg\wdg.h
-.\jq8900.o: ..\system\Delay\delay.h
-.\jq8900.o: ..\system\init\init.h
-.\jq8900.o: ..\system\algorithm\algo.h
-.\jq8900.o: ..\system\Flash\flash.h
-.\jq8900.o: ..\system\keypad\keypad.h
-.\jq8900.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
-.\jq8900.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
-.\jq8900.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
-.\jq8900.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
-.\jq8900.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\math.h
-.\jq8900.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\float.h
-.\jq8900.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
-.\jq8900.o: ..\Show\SD1306\SD1306.h
-.\jq8900.o: ..\Hardware\esp32\esp32.h
-.\jq8900.o: ..\Hardware\esp8266\esp8266.h
-.\jq8900.o: ..\Hardware\air780\air780.h
-.\jq8900.o: ..\Hardware\hc05\HC05.h
-.\jq8900.o: ..\Hardware\MN316\mn316.h
-.\jq8900.o: ..\Hardware\hlw8032\hlw8032.h
-.\jq8900.o: ..\Hardware\water_level\watle.h
-.\jq8900.o: ..\Hardware\noise_level\noile.h
-.\jq8900.o: ..\Hardware\turbidity_level\turble.h
-.\jq8900.o: ..\Hardware\hc_sr04\HC_SR04.h
-.\jq8900.o: ..\Hardware\18B20\ds18b20.h
-.\jq8900.o: ..\Hardware\Ina219\ina219.h
-.\jq8900.o: ..\Hardware\jq8900\JQ8900.h
+./jq8900.o: ../Hardware/jq8900/JQ8900.c ../Core/Inc\main.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal.h \
+  ../Core/Inc\stm32f1xx_hal_conf.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_rcc.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h \
+  ../Drivers/CMSIS/Device/ST/STM32F1xx/Include\stm32f1xx.h \
+  ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h \
+  ../Drivers/CMSIS/Include\core_cm3.h \
+  D:\Keil_v5\ARM\ARMCA\Bin\..\include\stdint.h \
+  ../Drivers/CMSIS/Include/cmsis_version.h \
+  ../Drivers/CMSIS/Include/cmsis_compiler.h \
+  ../Drivers/CMSIS/Include/cmsis_armclang.h \
+  D:\Keil_v5\ARM\ARMCA\Bin\..\include\arm_compat.h \
+  ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h \
+  D:\Keil_v5\ARM\ARMCA\Bin\..\include\stddef.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_gpio.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_exti.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_dma.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_cortex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_adc.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_adc_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_flash.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_iwdg.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_pwr.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_spi.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_tim.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h \
+  ../Drivers/STM32F1xx_HAL_Driver/Inc\stm32f1xx_hal_uart.h \
+  ../system/Sys\sys.h ../system/Iic\iic.h ../system/Spi\spi.h \
+  ../system/Spi/spi.h ../system/Adc\adc.h ../system/timer\timer.h \
+  ../system/Usart\usart.h ../system/wdg\wdg.h ../system/Delay\delay.h \
+  ../system/init\init.h ../system/algorithm\algo.h \
+  ../system/Flash\flash.h ../system/keypad\keypad.h \
+  D:\Keil_v5\ARM\ARMCA\Bin\..\include\string.h \
+  D:\Keil_v5\ARM\ARMCA\Bin\..\include\stdio.h \
+  D:\Keil_v5\ARM\ARMCA\Bin\..\include\stdlib.h \
+  D:\Keil_v5\ARM\ARMCA\Bin\..\include\stdbool.h \
+  D:\Keil_v5\ARM\ARMCA\Bin\..\include\math.h \
+  D:\Keil_v5\ARM\ARMCA\Bin\..\include\float.h \
+  D:\Keil_v5\ARM\ARMCA\Bin\..\include\stdarg.h ../Show/SD1306\SD1306.h \
+  ../Hardware/ds1302\ds1302.h ../Hardware/hx711\hx711.h \
+  ../Hardware/motors\motors.h ../Hardware/jq8900\JQ8900.h

@@ -57,6 +57,10 @@ void GPIO_EXTI_Init(void)
 	
 }
 
+
+
+
+
 void GPIO_RELAY_Init(void)	
 {	
 		GPIO_InitTypeDef GPIO_InitStruct;
@@ -67,27 +71,20 @@ void GPIO_RELAY_Init(void)
 		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
 		HAL_GPIO_Init(RELAY_GPIO_PORT, &GPIO_InitStruct);
 	
-
-//		RELAY1_GPIO_CLK_ENABLE();
-//		GPIO_InitStruct.Pin = RELAY1_GPIO_PIN;
-//		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-//		GPIO_InitStruct.Pull = GPIO_PULLUP;
-//		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-//		HAL_GPIO_Init(RELAY1_GPIO_PORT, &GPIO_InitStruct);
-//	
-//		RELAY2_GPIO_CLK_ENABLE();
-//		GPIO_InitStruct.Pin = RELAY2_GPIO_PIN;
-//		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-//		GPIO_InitStruct.Pull = GPIO_PULLUP;
-//		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-//		HAL_GPIO_Init(RELAY2_GPIO_PORT, &GPIO_InitStruct);
-//		
-//		RELAY3_GPIO_CLK_ENABLE();
-//		GPIO_InitStruct.Pin = RELAY3_GPIO_PIN;
-//		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-//		GPIO_InitStruct.Pull = GPIO_PULLUP;
-//		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-//		HAL_GPIO_Init(RELAY3_GPIO_PORT, &GPIO_InitStruct);
+		RELAY1_GPIO_CLK_ENABLE();
+		GPIO_InitStruct.Pin = RELAY1_GPIO_PIN;
+		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+		GPIO_InitStruct.Pull = GPIO_PULLUP;
+		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+		HAL_GPIO_Init(RELAY1_GPIO_PORT, &GPIO_InitStruct);
+	
+				
+		RELAY4_GPIO_CLK_ENABLE();
+		GPIO_InitStruct.Pin = RELAY4_GPIO_PIN;
+		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+		GPIO_InitStruct.Pull = GPIO_PULLUP;
+		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+		HAL_GPIO_Init(RELAY4_GPIO_PORT, &GPIO_InitStruct);
 }	
 
 void GPIO_BEEP_Init(void)	
@@ -100,6 +97,7 @@ void GPIO_BEEP_Init(void)
 		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
 		HAL_GPIO_Init(BEEP_GPIO_PORT, &GPIO_InitStruct);
 }	
+
 
 void BEEP_DOING(void)
 {
@@ -120,34 +118,32 @@ void BuzzerRingsNum(u8 num)//蜂鸣器函数
 		}
 }
 
+
+
 void MX_Hard_Init(void)
 {
-		delay_ms(500);
-		OLED_Init();
-		OLED_CLS();	
+
+		delay_ms(50);
+    OLED_Init();
+
 		KEY_Init();      //初始化选择，键盘扫描or单个按键
-		GPIO_RELAY_Init();
-//		GPIO_BEEP_Init();
-
-//		PM_init();
-//		INA219a_Init();	
-//		DS18B20_Init();
-//		HC_SR04_Init();
-//		JQ8900_Init();
-//		GPIO_EXTI_Init();//中断初始化	
-//		TCS3200_Init(&tcs);
+	  memset(keyNum, 0, sizeof(keyNum));  // 清零按键数组
 	
-		OLED_ShowStr(16,3,(uint8_t *)"linking...",2,0);	
-//		Onenet_Init();
-//		HC05_Init();
-//		tx510_init();	
-//		HLW8032_Init(&UART3_Handler);
-//		initair780();//初始化
+		MOTORS_FOOD_Init();
+		DS1302_Init(&SysDate);
+		DS18B20_Init();
+		MOTORS_FOOD_Init();
+	
+    OLED_CLS(); 
 
-//		OneNET_MQTT_Init();
-		OLED_CLS();
-
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 }	
-
-

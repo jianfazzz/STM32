@@ -5,9 +5,6 @@ TIM_HandleTypeDef htim1,htim2,htim3,htim4;
 uint8_t UR1_flg,UR2_flg,UR3_flg,UR4_flg;
 uint16_t timer1_flag_1;
 uint16_t timer2_flag_1,timer2_flag_2;
-
-// 在文件顶部定义 TIM4 的计数最大值（16位）
-#define TIM4_MAX_COUNT   0xFFFF
 /**
   * @brief TIM1 Initialization Function
   * @param None
@@ -113,33 +110,38 @@ void TIM3_Init(u16 arr,u16 psc)
 }
 #endif	
 
-#if(Enable_TIM4)
-volatile uint32_t timer4_overflow_count = 0;
+#if(Enable_TIM4)	
+/**
+  * @brief TIM4 Initialization Function
+  * @param None
+  * @retval None
+  */
+void TIM4_Init(u16 arr,u16 psc)
+{
 
-void TIM4_Init(void) {
-    __HAL_RCC_TIM4_CLK_ENABLE();
-    htim4.Instance = TIM4;
-    htim4.Init.Prescaler = 71;          // 1MHz
-    htim4.Init.CounterMode = TIM_COUNTERMODE_UP;
-    htim4.Init.Period = 0xFFFF;         // 16位最大值
-    htim4.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
-    htim4.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
-    HAL_TIM_Base_Init(&htim4);
-    HAL_TIM_Base_Start_IT(&htim4);      // 启用溢出中断
+  /* USER CODE BEGIN TIM4_Init 0 */
+
+  /* USER CODE END TIM4_Init 0 */
+
+  TIM_SlaveConfigTypeDef sSlaveConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM4_Init 1 */
+
+  /* USER CODE END TIM4_Init 1 */
+  htim4.Instance = TIM4;
+  htim4.Init.Prescaler = psc;
+  htim4.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim4.Init.Period = arr;
+  htim4.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim4.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  HAL_TIM_Base_Init(&htim4);
+	HAL_TIM_Base_Start_IT(&htim4); //使能定时器3和定时器3更新中断：TIM_IT_UPDATE   
+
 }
 
 #endif	
-// 获取 32 位微秒时间戳（无符号，范围约 71 分钟）
-uint32_t GetSysTime_us(void) {
-    uint32_t cnt;
-    uint32_t ovf;
-    // 原子读取，防止中断打断后出现错位
-    do {
-        ovf = timer4_overflow_count;
-        cnt = __HAL_TIM_GET_COUNTER(&htim4);
-    } while (ovf != timer4_overflow_count);
-    return (ovf << 16) | cnt;
-}
+
 
 /**
 * @brief TIM_Base MSP De-Initialization
@@ -191,8 +193,8 @@ void MX_TIMx_Init(void)
 {
 //  TIM1_Init(7999,8999);  //根据时钟晶振计算准确1S触发 Tout=（8000*9000)/72M=1S
     TIM2_Init(7199,0);   //0.01S
-//		TIM3_Init(9999,2000);   //1S
-		TIM4_Init();
+		TIM3_Init(9999,7199);   //1S
+		TIM4_Init(7999,1000);
 }
 
 
@@ -244,8 +246,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	
 }
 
-uint8_t miao1=0,fen1=0,shi1=0,miao=0;
-extern uint8_t Flag_10s;
+int miao=0,fen=0,shi=0;
+int Flag_5s = 0;
 void timer_1_handle(void)//根据主函数，1S进入一次
 {
 	 timer1_flag_1=1;
@@ -253,17 +255,35 @@ void timer_1_handle(void)//根据主函数，1S进入一次
 
 void timer_2_handle(void)
 {
-	timer2_flag_1=1;
+	 timer2_flag_1=1;
+		PWM_Config();
+	
 }
 
 void timer_3_handle(void)
 {
-		KeyScan();
+			miao++;
+			if(miao==60)
+			{
+				miao=0;
+			  fen++;
+			}
+			if(fen==60)
+			{
+			  shi++;
+				fen=0;
+			}
+
+			Flag_5s++;
+			if (Flag_5s > 3)
+			{
+				Flag_5s = 0;
+			}
 }
 
 void timer_4_handle(void)
 {
-
+		 KeyScan();
 }
 
 

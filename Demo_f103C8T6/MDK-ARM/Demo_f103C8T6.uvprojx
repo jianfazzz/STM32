@@ -10,7 +10,8 @@
       <TargetName>Demo_f103C8T6</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pCCUsed>6230000::V6.23::ARMCLANG</pCCUsed>
+      <pArmCC>6090000::V6.9::.\ARMCLANG</pArmCC>
+      <pCCUsed>6090000::V6.9::.\ARMCA</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
@@ -314,7 +315,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>2</Optim>
+            <Optim>7</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -340,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xB</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;..\system\Adc;..\system\Delay;..\system\Iic;..\system\Spi;..\system\Sys;..\system\timer;..\system\Usart;..\system\wdg;..\system\init;..\system\Flash;..\Hardware\CH2O;..\Hardware\esp8266;..\Hardware\Udp;..\Hardware\air780;..\Hardware\wind_direction;..\Hardware\wind_speed;..\Hardware\NBBC26;..\Hardware\MLX90614ESF;..\Hardware\bmp280;..\Hardware\18B20;..\Hardware\dht11;..\Hardware\hc05;..\Hardware\tcs3200;..\Hardware\Voltage_measure;..\Hardware\Current_measure;..\Show;..\Protocol\cJSON;..\Hardware\atgm336h;..\system\algorithm;..\Hardware\water_level;..\Hardware\noise_level;..\Hardware\dust_level;..\Hardware\heart_level;..\Hardware\Sudhumi_level;..\Hardware\PH_level;..\Hardware\hc_sr04;..\Hardware\ds1302;..\Hardware\rc522;..\Hardware\as608;..\Hardware\adxl345;..\Hardware\max30102;..\Hardware\hx711;..\Hardware\pressure_level;..\Hardware\motors;..\Hardware\rays_level;..\Hardware\Ina219;..\Hardware\speed;..\system\keypad;..\Hardware\esp32;..\Show\LCD1602;..\Hardware\mpu6050;..\Show\SD1306;..\Hardware\jq8900;..\Hardware\turbidity_level;..\Hardware\tx510;..\Hardware\hlw8032;..\Hardware\MN316;..\Hardware\sht20;..\Hardware\2MZ_HH_O3</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;..\system\Adc;..\system\Delay;..\system\Iic;..\system\Spi;..\system\Sys;..\system\timer;..\system\Usart;..\system\wdg;..\system\init;..\system\Flash;..\Hardware\CH2O;..\Hardware\esp8266;..\Hardware\Udp;..\Hardware\air780;..\Hardware\wind_direction;..\Hardware\wind_speed;..\Hardware\NBBC26;..\Hardware\MLX90614ESF;..\Hardware\bmp280;..\Hardware\18B20;..\Hardware\dht11;..\Hardware\hc05;..\Hardware\tcs3200;..\Hardware\Voltage_measure;..\Hardware\Current_measure;..\Show;..\Protocol\cJSON;..\Hardware\atgm336h;..\system\algorithm;..\Hardware\water_level;..\Hardware\noise_level;..\Hardware\dust_level;..\Hardware\heart_level;..\Hardware\Sudhumi_level;..\Hardware\PH_level;..\Hardware\hc_sr04;..\Hardware\ds1302;..\Hardware\rc522;..\Hardware\as608;..\Hardware\adxl345;..\Hardware\max30102;..\Hardware\hx711;..\Hardware\pressure_level;..\Hardware\motors;..\Hardware\rays_level;..\Hardware\Ina219;..\Hardware\speed;..\system\keypad;..\Hardware\esp32;..\Show\LCD1602;..\Hardware\mpu6050;..\Show\SD1306;..\Hardware\mq_level;..\Hardware\jq8900</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -545,6 +546,11 @@
               <FilePath>..\system\timer\timer.c</FilePath>
             </File>
             <File>
+              <FileName>usart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\system\Usart\usart.c</FilePath>
+            </File>
+            <File>
               <FileName>wdg.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\system\wdg\wdg.c</FilePath>
@@ -574,11 +580,6 @@
               <FileType>1</FileType>
               <FilePath>..\system\keypad\keypad.c</FilePath>
             </File>
-            <File>
-              <FileName>usart.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\system\Usart\usart.c</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>
@@ -595,9 +596,24 @@
           <GroupName>Hardware</GroupName>
           <Files>
             <File>
-              <FileName>sht20.c</FileName>
+              <FileName>ds1302.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Hardware\sht20\sht20.c</FilePath>
+              <FilePath>..\Hardware\ds1302\ds1302.c</FilePath>
+            </File>
+            <File>
+              <FileName>motors.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Hardware\motors\motors.c</FilePath>
+            </File>
+            <File>
+              <FileName>mqile.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Hardware\mq_level\mqile.c</FilePath>
+            </File>
+            <File>
+              <FileName>ds18b20.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Hardware\18B20\ds18b20.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -614,8 +630,8 @@
   <RTE>
     <apis/>
     <components>
-      <component Cclass="CMSIS" Cgroup="CORE" Cvendor="ARM" Cversion="6.1.0" condition="ARMv6_7_8-M Device">
-        <package name="CMSIS" schemaVersion="1.7.36" url="https://www.keil.com/pack/" vendor="ARM" version="6.1.0"/>
+      <component Cclass="CMSIS" Cgroup="CORE" Cvendor="ARM" Cversion="5.1.1" condition="ARMv6_7_8-M Device">
+        <package name="CMSIS" schemaVersion="1.3" url="http://www.keil.com/pack/" vendor="ARM" version="5.3.0"/>
         <targetInfos>
           <targetInfo name="Demo_f103C8T6"/>
         </targetInfos>

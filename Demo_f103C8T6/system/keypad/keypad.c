@@ -1,270 +1,12 @@
 #include "main.h"
 #include "keypad.h"
 
-void Keypad_Handle(void)
-{
-#if(key_pad_Set)	
-	Keypad_HandleKeyPress(Keypad_GetKey());	
-#endif	
-#if(button_Set)	
-//	  Process_Button_Events();
-#endif	
-}	
-
-static uint8_t last_pressed_key = KEY_NONE;
-uint8_t Keypad_GetLastPressedKey(void) {
-    return last_pressed_key;
-}
-
-#if(key_pad_Set)
-
-// 消抖变量
-static uint8_t debounce_counter = 0;
-static uint8_t last_key = KEY_NONE;
-static uint8_t current_key = KEY_NONE;
-
-// 回调函数数组
-static KeyActionCallback keyCallbacks[16] = {NULL};
-
-/*************** HAL库实现的底层硬件操作函数 ***************/
-static void PA15_AND_PB3_5OUT_AND_PB6_9IN(void)
-{
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-    __HAL_RCC_GPIOB_CLK_ENABLE();
-
-    // PA15 推挽输出
-    GPIO_InitStruct.Pin = GPIO_PIN_15;
-    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-    // PB3, PB4, PB5 推挽输出
-    GPIO_InitStruct.Pin = GPIO_PIN_3 | GPIO_PIN_4 | GPIO_PIN_5;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-    // PB6, PB7, PB8, PB9 下拉输入
-    GPIO_InitStruct.Pin = GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_8 | GPIO_PIN_9;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-    GPIO_InitStruct.Pull = GPIO_PULLUP;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-}
-
-static void PA15_AND_PB3_5IN_AND_PB6_9OUT(void)
-{
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-    __HAL_RCC_GPIOB_CLK_ENABLE();
-
-    // PA15 下拉输入
-    GPIO_InitStruct.Pin = GPIO_PIN_15;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-    GPIO_InitStruct.Pull = GPIO_PULLUP;
-    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-    // PB3, PB4, PB5 下拉输入
-    GPIO_InitStruct.Pin = GPIO_PIN_3 | GPIO_PIN_4 | GPIO_PIN_5;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-    // PB6, PB7, PB8, PB9 推挽输出
-    GPIO_InitStruct.Pin = GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_8 | GPIO_PIN_9;
-    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-}
-
-static uint8_t KEYSCAN(void)
-{
-    uint8_t row, col;
-
-    // 先确保所有行输出高电平（空闲状态）
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3 | GPIO_PIN_4 | GPIO_PIN_5, GPIO_PIN_SET);
-
-    for (row = 0; row < 4; row++) {
-        // 将当前行置低
-        if (row == 0) HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_RESET);
-        else if (row == 1) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, GPIO_PIN_RESET);
-        else if (row == 2) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, GPIO_PIN_RESET);
-        else if (row == 3) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, GPIO_PIN_RESET);
-
-        // 短暂延时等待电平稳定
-        for (volatile int i = 0; i < 100; i++);
-
-        // 读取列线（检测低电平）
-        if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_6) == GPIO_PIN_RESET) col = 0;
-        else if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_7) == GPIO_PIN_RESET) col = 1;
-        else if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_8) == GPIO_PIN_RESET) col = 2;
-        else if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_9) == GPIO_PIN_RESET) col = 3;
-        else {
-            // 当前行无按键，恢复该行为高电平，继续扫描下一行
-            if (row == 0) HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_SET);
-            else if (row == 1) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, GPIO_PIN_SET);
-            else if (row == 2) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, GPIO_PIN_SET);
-            else if (row == 3) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, GPIO_PIN_SET);
-            continue;
-        }
-
-        // 检测到按键，立刻恢复该行为高电平，并返回键值
-        if (row == 0) HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_SET);
-        else if (row == 1) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, GPIO_PIN_SET);
-        else if (row == 2) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, GPIO_PIN_SET);
-        else if (row == 3) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, GPIO_PIN_SET);
-
-        return row * 4 + col;   // 返回键值 (0~15)
-    }
-    return 99;   // 无键按下
-}
-
-// 对外接口：扫描返回原始编号
-uint8_t Keypad_Scan(void) {
-    return KEYSCAN();
-}
-
-// 将原始编号映射到按键宏（根据硬件实际修改）
-static uint8_t MapRawToKeypad(uint8_t raw) {
-    // 假设 raw 0~15 对应按键布局，请根据实际调整
-    const uint8_t mapping[16] = {
-        KEY_1,   // raw 0
-        KEY_2,   // raw 1
-        KEY_3,   // raw 2
-        KEY_reg, // raw 3
-        KEY_4,   // raw 4
-        KEY_5,   // raw 5
-        KEY_6,   // raw 6
-        KEY_del, // raw 7
-        KEY_7,   // raw 8
-        KEY_8,   // raw 9
-        KEY_9,   // raw 10
-        KEY_fin, // raw 11
-        KEY_set, // raw 12
-        KEY_0,   // raw 13
-        KEY_ent, // raw 14
-        KEY_can  // raw 15
-    };
-    if (raw < 16) return mapping[raw];
-    return KEY_NONE;
-}
-static uint8_t key_debounce_state = 0; // 0:空闲, 1:确认按下, 2:等待释放
-static uint8_t debounce_cnt = 0;
-static uint8_t stable_key = KEY_NONE;
-static uint8_t key_event = 0;     // 是否有新按键事件
-static uint8_t event_key = KEY_NONE; // 事件对应的按键值
-
-uint8_t Keypad_GetKey(void) {
-    uint8_t raw = KEYSCAN();
-    uint8_t key = (raw < 16) ? MapRawToKeypad(raw) : KEY_NONE;
-
-    switch (key_debounce_state) {
-        case 0: // 空闲
-            if (key != KEY_NONE) {
-                stable_key = key;          // 保存当前采样
-                debounce_cnt = 1;
-                key_debounce_state = 1;
-            }
-            break;
-        case 1: // 消抖确认
-            if (key == stable_key) {
-                if (++debounce_cnt >= 3) {
-                    key_debounce_state = 2;
-                    event_key = stable_key;   // 产生事件
-                    key_event = 1;
-                }
-            } else {
-                // 抖动，重新开始
-                stable_key = key;
-                debounce_cnt = 1;
-            }
-            break;
-        case 2: // 等待释放
-            if (key == KEY_NONE) {
-                key_debounce_state = 0;
-                stable_key = KEY_NONE;
-                debounce_cnt = 0;
-            }
-            break;
-    }
-    return KEY_NONE;  // 返回不再使用，改用事件读取
-}
-
-uint8_t Keypad_ReadEvent(void) {
-    if (key_event) {
-        key_event = 0;
-        return event_key;
-    }
-    return KEY_NONE;
-}
-
-// 回调注册
-void Keypad_RegisterCallback(uint8_t key, KeyActionCallback callback) {
-    if (key < 16) keyCallbacks[key] = callback;
-}
-
-// 处理按键
-void Keypad_HandleKeyPress(uint8_t key) {
-    if (key != KEY_NONE) {
-        if (keyCallbacks[key] != NULL) {
-            keyCallbacks[key]();
-        }
-    }
-}
 
 
-void KEY_Init(void) {
-    // 关闭JTAG以释放PA15, PB3, PB4
-    __HAL_RCC_AFIO_CLK_ENABLE();
-    __HAL_AFIO_REMAP_SWJ_NOJTAG();  // 禁用JTAG，保留SWD
 
-    // 初始化引脚为行输出列输入状态
-    PA15_AND_PB3_5OUT_AND_PB6_9IN();
-    // 所有行输出低电平
-		// Keypad_Init() 结尾改为：
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3 | GPIO_PIN_4 | GPIO_PIN_5, GPIO_PIN_SET);
-}
-void KeyPress(uint8_t keycode)
-{		
-	  uint8_t i;
-		keycode = MapRawToKeypad( KEYSCAN());
-    switch (keycode)
-    {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-		case 9:
-					break;
-			case 10:   //A键
 
-					break;
-		case 11:	//B键
-		
-					break;
-		case 12:	//C键
-
-					break;
-    case 13:   //D键
-
-          break;
-		case 14:   //*键		
-					
-          break;
-    case 15:   //#键
-
-          break;
-
-    }
-}
-
-#endif
 #if(button_Set)
+
 
 /**
  * @brief       按键初始化函数
@@ -313,7 +55,16 @@ void KEY_Init(void)
 }
 
 
-uint8_t keyNum[4],setn = 0;
+
+uint8_t temp,waterlevel,tempMin = 15,waterlevelMin = 20;
+
+uint8_t key_num[4];
+uint8_t Key_num[4];
+
+uint8_t keyNum[4],setn = 0,mode = 0;
+uint8_t HOUR = 8,MIN = 0,SEC = 0;
+
+uint8_t manuShowDevice = 0,buyang = 0,bushui = 0,jiare = 0,weishi = 0;
 
 void KeyScanHandle(void)  //按键扫描
 {
@@ -322,14 +73,21 @@ void KeyScanHandle(void)  //按键扫描
 		HAL_Delay(50);
 		if(keyNum[0] == 1)
 		{
-			setn ++;
-			if(setn <= 5)
+			
+			if (mode)//模式下切换当前控制的设备，自动模式下设置阈值
 			{
-				OLED_CLS();//清屏
-				DISplaysetvalue();
+				manuShowDevice++;
+				if(manuShowDevice > 3)manuShowDevice=0;
 			}else{
-				setn = 1;
-				OLED_CLS();    //清屏
+				setn ++;
+				if(setn <= 10)
+				{
+					OLED_CLS();//清屏
+					DISplaysetvalue();
+				}else{
+					setn = 1;
+					OLED_CLS();    //清屏
+				}
 			}
 			keyNum[0] = 0;
 		}
@@ -339,9 +97,57 @@ void KeyScanHandle(void)  //按键扫描
 		HAL_Delay(50);
 		if(keyNum[1] == 1)
 		{
-			if(setn == 2 && tempMax < 99)tempMax++;			
-			DISplaysetvalue();   //显示设置值
-			keyNum[1] = 0;
+			if(setn == 1 && mode == 1)
+			{
+				switch (manuShowDevice)
+				{
+					case 0:
+						weishi = !weishi;//喂食
+						break;
+					case 1:
+						buyang = !buyang;//补氧
+						break;
+					case 2:
+						bushui = !bushui;//补水
+						break;
+					case 3:
+						jiare = !jiare;//加热
+						break;
+					default:
+						break;
+				}
+			}		
+			if(setn == 2)//设置星期
+			{
+					SysDate.week ++;
+					if(SysDate.week == 8)SysDate.week=1;
+					DS1302_DateSet(&SysDate);//设置时间
+			}
+			if(setn == 3)//设置时
+			{
+					SysDate.hour ++;
+					if(SysDate.hour == 24)SysDate.hour=0;
+					DS1302_DateSet(&SysDate);//设置时间
+			}
+			if(setn == 4)//设置分
+			{
+					SysDate.min ++;
+					if(SysDate.min == 60)SysDate.min=0;
+					DS1302_DateSet(&SysDate);//设置时间
+			}
+			if(setn == 5)//设置秒
+			{
+					SysDate.sec ++;
+					if(SysDate.sec == 60)SysDate.sec=0;
+					DS1302_DateSet(&SysDate);//设置时间
+			}
+			if(setn == 6 && tempMin < 99)tempMin+=1;
+			if(setn == 7 && waterlevelMin < 99)waterlevelMin+=1;
+			if(setn == 8 && HOUR < 24)HOUR++;		
+			if(setn == 9 && MIN < 60)MIN++;	
+			if(setn == 10 && SEC < 60)SEC++;							
+				DISplaysetvalue();   //显示设置值
+				keyNum[1] = 0;
 		}
 	 }
 	 if(keyNum[2] == 1) //减键
@@ -349,8 +155,36 @@ void KeyScanHandle(void)  //按键扫描
 		HAL_Delay(50);
 		if(keyNum[2] == 1)
 		{
-//			if(setn == 1 )fuz=!fuz;		
-			if(setn == 2 && tempMax > 0)tempMax--;
+				if(setn == 1)mode = !mode;
+				if(setn == 2)//设置星期
+				{
+					if(SysDate.week == 1)SysDate.week=8;
+					SysDate.week --;
+					DS1302_DateSet(&SysDate);
+				}
+				if(setn == 3)//设置时
+				{
+					if(SysDate.hour == 0)SysDate.hour=24;
+					SysDate.hour --;
+					DS1302_DateSet(&SysDate);
+				}
+				if(setn == 4)//设置分
+				{
+					if(SysDate.min == 0)SysDate.min=60;
+					SysDate.min --;
+					DS1302_DateSet(&SysDate);
+				}
+				if(setn == 5)//设置秒
+				{
+					if(SysDate.sec == 0)SysDate.sec=60;
+					SysDate.sec --;
+					DS1302_DateSet(&SysDate);
+				}
+				if(setn == 6 && tempMin > 0)tempMin-=1;
+				if(setn == 7 && waterlevelMin > 0)waterlevelMin-=1;
+				if(setn == 8 && HOUR > 0)HOUR--;	
+				if(setn == 9 && MIN > 0)MIN--;	
+				if(setn == 10 && SEC > 0)SEC--;					
 			DISplaysetvalue();
 				keyNum[2] = 0;
 		}
@@ -359,9 +193,10 @@ void KeyScanHandle(void)  //按键扫描
 
 void KeyScan(void)//获取当前按键值
 {
-		keyNum[0] = 0;	
-		keyNum[1] = 0;
-		keyNum[2] = 0;
+	keyNum[0] = 0;
+	keyNum[1] = 0;
+	keyNum[2] = 0;
+	keyNum[3] = 0;
 	if(KEY0 == 0)
 	{
 		keyNum[0] = 1;
@@ -379,186 +214,237 @@ void KeyScan(void)//获取当前按键值
 		keyNum[3]= 1;
 	}
 }
+#endif
 
 
 
+
+void Keypad_Handle(void)
+{
+#if(key_pad_Set)	
+	Keypad_HandleKeyPress(Keypad_GetKey());	
 #endif	
+#if(button_Set)	
+	 // Process_Button_Events();
+#endif	
+}	
 
-uint16_t distanceMin = 20,dis;
-float distance_filtered = 0.0f;
 
-u8 mode = 0,warningFlag = 0;
-uint8_t temperature=50,hum=60;
-float tempMax = 35.5;
-uint8_t humMax = 60;
-uint16_t turll,fuz=0;
+
 char display[16];//显示存储数组
 
-u8 i;
-_Array ch2onum={{0},0};
-_Array ch2onum1={{0},0};
-_Array ch2onum2={{0},0};
-
-		float new_dist;
-		uint16_t dis;
 void Display(void)
 {
-
+		u8 i;
+		temp = DS18B20_Get_Temp()/10;
+		waterlevel = Get_MQseries_level();	
 	
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+0,0,i+0,0);//显示中文：水温		
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+0,2,i+2,0);//显示中文：水位		
+		for(i=0;i<2;i++)OLED_ShowCN(i*16+0,6,i+4,0);//显示中文：模式
+		OLED_ShowChar(32,6,':',2,0);
 	
-//	  /*PM2.5，替换dustle.c*/
-//		float pm25 = Get_dustlevel();
-//		sprintf(display,"%.0f ug/m3 ",pm25);
-//		OLED_ShowStr(0,4,(uint8_t *)display,2,0);
+		sprintf(display,":%2d",temp);
+		OLED_ShowStr(32,0,(uint8_t *)display,2,0);
+		OLED_ShowCentigrade(56,0);	
+		sprintf(display,":%02d%%",waterlevel);
+		OLED_ShowStr(32,2,(u8 *)display,2,0);	
 	
-	
-	
-	
-	
-//		/*AIR780EX，收固定短信，发短信，替换.c  .h文件，串口缓冲增大*/
-//		AIR780_Receivedata();//接收	
-//		i++;
-//		if(i>255){
-//			i=0;
-//		}
-//		sprintf(display,"%d  ",i);
-//		OLED_ShowStr(0,4,(uint8_t *)display,2,0);
-
-	
-	
-	
-
-	
-//		/*JW01，检测CO2，更改usart.c，上电需要预热2到5分钟*/
-//		uint16_t co2 = _Wavefiltering(CO2, &ch2onum, 20);				
-//		if(UART3_Rx_cnt>255)UART3_Rx_cnt=0;	
-//		sprintf(display,"co2:%03dppm ",co2);
-//		OLED_ShowStr(0,0,(uint8_t *)display,2,0);
+		if(mode == 0)
+		{
+			for(i=0;i<2;i++)OLED_ShowCN(i*16+40,6,i+6,0);//显示中文：自动
+			OLED_ShowStr(80,6,(uint8_t *)"    ",2,0);
+		}else if(mode == 1){
+			for(i=0;i<2;i++)OLED_ShowCN(i*16+40,6,i+8,0);//显示中文：手动
+			switch (manuShowDevice)
+			{
+			case 0:
+				for(i=0;i<2;i++)OLED_ShowCN(i*16+80,6,i+10,0);//显示中文：喂食
+				break;
+			case 1:
+				for(i=0;i<2;i++)OLED_ShowCN(i*16+80,6,i+12,0);//显示中文：补氧
+				break;
+			case 2:
+				for(i=0;i<2;i++)OLED_ShowCN(i*16+80,6,i+14,0);//显示中文：补水
+				break;
+			case 3:
+				for(i=0;i<2;i++)OLED_ShowCN(i*16+80,6,i+16,0);//显示中文：加热
+				break;
+			default:
+				break;
+			}
+		}
 		
-	
-	
-	
-	
-//		/*TVOC三合一，更改usart.c*/
-//		uint16_t co2 = _Wavefiltering(CO2, &ch2onum, 20)* 0.1 ;		
-//		float hcho = _Wavefiltering(HCHO, &ch2onum1, 20) * 0.001;		
-//		uint16_t voc = _Wavefiltering(VOC, &ch2onum2, 20)* 0.01 ;			
-//		if(UART3_Rx_cnt>255)UART3_Rx_cnt=0;	
-//		sprintf(display,"co2:%03dppm ",co2);
-//		OLED_ShowStr(0,0,(uint8_t *)display,2,0);
-//		
-//		sprintf(display,"hcho:%.2f mg/m3 ",hcho);
-//		OLED_ShowStr(0,2,(uint8_t *)display,2,0);	
-//		
-//		sprintf(display,"voc:%2dg/mol ",voc);
-//		OLED_ShowStr(0,4,(uint8_t *)display,2,0);
-	
-	
-	
-	
-	
-//		/*220V电压电流，更改usart.c,hlw8032.c*/
-//		float voltage, current_A, power_W;	
-//		if (HLW8032_DataReady) {
-//				HLW8032_DataReady = 0;               // 清除标志	
-//				uint16_t pf;		
-//				HLW8032_GetData(&voltage, &current_A, &power_W, &pf);
-//		}
-//		
-//		sprintf(display,"V:%.2fV  ",voltage);
-//		OLED_ShowStr(0, 0,(uint8_t *)display, 2,0);		
-//		sprintf(display,"C:%.3fA  ",current_A);
-//		OLED_ShowStr(0, 2,(uint8_t *)display, 2,0);	
-//		sprintf(display,"P:%.2fW ",power_W);
-//		OLED_ShowStr(0, 4,(uint8_t *)display, 2,0);	
-
-
-
-
-	
-//		/*矩阵键盘，显示键值*/
-//		uint8_t raw = Keypad_Scan();              // 原始物理编号
-//		uint8_t mapped = MapRawToKeypad(raw);     // 映射后的逻辑键
-//		sprintf(display, "raw:%2d map:%2d ", raw, mapped);
-//		OLED_ShowStr(0, 4, (uint8_t*)display, 2, 0);
-		
-	
-	
-	
-	
-//		/*电压电流，替换ina219.c*/
-//		uint16_t cur = INA219_ReadCurrent_mA(INA219_ADDRESS);     //获取电流
-//	  uint16_t vol = INA219_ReadBusVoltage(INA219_ADDRESS); 		 //获取电压
-//	  uint16_t pow = INA219_Readwatt(INA219_ADDRESS); 		 //获取功率
-//		sprintf(display,"V:%dmV  ",vol);
-//		OLED_ShowStr(0, 0,(uint8_t *)display, 2,0);
-	
-//		sprintf(display,"C:%dmA  ",cur);
-//		OLED_ShowStr(0, 2,(uint8_t *)display, 2,0);
-
-//		sprintf(display,"P:%dmW  ",pow);
-//		OLED_ShowStr(0, 4,(uint8_t *)display, 2,0);
-	
-	
-	
-	
-	
-//		/*温度上电85，替换ds18b20.c*/
-//	  uint8_t	temperature = DS18B20_Get_Temp()/10;
-//	  sprintf(display,"T:%02d",temperature);
-//		OLED_ShowStr(0, 0,(uint8_t *)display, 2,0);
-//		OLED_ShowCentigrade(32,0);	`
-//	
-
-		/*超声波，main.c中断,HC_SR04.c，time.c,ECHO引脚固定为A6*/
-    u8 i; 	
-
-//		HC_SR04_Status_t stat = HC_SR04_GetDistance(&new_dist);
-//		if (stat == HC_SR04_OK) {
-//				dis = (uint16_t)new_dist;   
-//		}
-//    sprintf(display, "G:%02dcm ", dis);
-//    OLED_ShowStr(0, 2, (u8 *)display, 2, 0);
-	
-
-
-		
-		
-
-//		/*浑浊度，不能用uint8_t,改为uint16_t或float*/
-//		uint16_t tur = Get_turbidty_level();
-//		sprintf(display,"tur:%03d  ",tur);
-//		OLED_ShowStr(0, 2,(uint8_t *)display, 2,0);			
-
-
-		
-		
-
-//		/*分贝，替换noile.c*/
-//		uint8_t noile = Get_noise_level();
-//		sprintf(display,"noile:%03d%%",noile);
-//		OLED_ShowStr(0, 2,(uint8_t *)display, 2,0);	
-		
-	
-	
-	
-	
-	
-//		if(num1 == 0)
-//		{
-//			OLED_ShowStr(95,6,(u8 *)"wait",2,0);
-//		}else{
-//			OLED_ShowStr(95,6,(u8 *)" OK ",2,0);
-//		}			
+		if(temp < tempMin)
+		{
+			OLED_ShowStr(40, 0,(uint8_t *)"    ", 2,0);
+		}
+		if(waterlevel < waterlevelMin)
+		{
+			OLED_ShowStr(40, 2,(uint8_t *)"    ", 2,0);
+		}
 }
-
 void DISplaysetvalue(void)
 {
+	u8 i;
+	if(setn == 6) 
+		{
+			for(i=0;i<2;i++)OLED_ShowCN(i*16+0,0,i+18,0);//显示中文：设置温度下限
 
+			sprintf(display,"%2d",tempMin); 
+			OLED_ShowStr(40, 6,(uint8_t *)display, 2,0);
+			OLED_ShowCentigrade(56,6);		
+    }		
+	if(setn == 7) 
+		{
+			for(i=0;i<2;i++)OLED_ShowCN(i*16+0,0,i+24,0);//显示中文：设置水位下限
+
+			sprintf(display,"%2d %%",waterlevelMin); 
+			OLED_ShowStr(40, 6,(uint8_t *)display, 2,0);	
+    }		
+		
+		else if(setn == 8) 
+		{
+			for(i=0;i<2;i++)OLED_ShowCN(i*16+0,0,i+30,0);//显示中文：设置喂食时间
+			
+			sprintf(display,"%02d",HOUR); 
+			OLED_ShowStr(0, 3,(u8 *)display, 2,1);
+		
+			OLED_ShowChar(16, 3,':', 2, 0);
+		
+			sprintf(display,"%02d",MIN); 
+			OLED_ShowStr(24, 3,(u8 *)display, 2,0);
+		
+			OLED_ShowChar(40, 3,':', 2, 0);
+		
+			sprintf(display,"%02d",SEC); 
+			OLED_ShowStr(48, 3,(u8 *)display, 2,0);
+    }else if(setn == 9)
+		{	
+			for(i=0;i<2;i++)OLED_ShowCN(i*16+0,0,i+5,0);//显示中文：设置喂食时间
+			sprintf(display,"%02d",HOUR); 
+			OLED_ShowStr(0, 3,(u8 *)display, 2,0);
+		
+			OLED_ShowChar(16, 3,':', 2, 0);
+		
+			sprintf(display,"%02d",MIN); 
+			OLED_ShowStr(24, 3,(u8 *)display, 2,1);
+		
+			OLED_ShowChar(40, 3,':', 2, 0);
+		
+			sprintf(display,"%02d",SEC); 
+			OLED_ShowStr(48, 3,(u8 *)display, 2,0);
+		}	else if(setn == 10)
+		{	
+			for(i=0;i<2;i++)OLED_ShowCN(i*16+0,0,i+5,0);//显示中文：设置喂食时间
+			sprintf(display,"%02d",HOUR); 
+			OLED_ShowStr(0, 3,(u8 *)display, 2,0);
+		
+			OLED_ShowChar(16, 3,':', 2, 0);
+		
+			sprintf(display,"%02d",MIN); 
+			OLED_ShowStr(24, 3,(u8 *)display, 2,0);
+		
+			OLED_ShowChar(40, 3,':', 2, 0);
+		
+			sprintf(display,"%02d",SEC); 
+			OLED_ShowStr(48, 3,(u8 *)display, 2,1);
+		}
 }
 
 void CotorFun(void)
 {	
+	if(mode == 0){
+		if(temp < tempMin){
+				RELAY4(ON);//加热
+			}else{
+				RELAY4(OFF);
+			}
+		if(waterlevel < waterlevelMin){
+			RELAY(ON);//补水
+		}else{
+			RELAY(OFF);
+		}
+		if((SysDate.hour * 3600 + SysDate.min * 60 + SysDate.sec)>(HOUR * 3600 + MIN * 60 + SEC)
+			&&(SysDate.hour * 3600 + SysDate.min * 60 + SysDate.sec)<(HOUR * 3600 + MIN * 60 + SEC+5)){
+			PWM_Val = 15;
+		}else{
+			PWM_Val = 5;
+		}
+	}else{
+		if(jiare){//加热
+			RELAY4(ON);
+		}else{
+			RELAY4(OFF);
+		}
+		if(bushui){//补水
+			RELAY(ON);
+		}else{
+			RELAY(OFF);
+		}
+		if(buyang){//补氧
+			RELAY1(ON);
+		}else{
+			RELAY1(OFF);
+		}
+		if(weishi){//喂食
+			PWM_Val = 15;
+		}else{
+			PWM_Val = 5;
+		}
+	}
 
 }
+void DisplayTime(void)//显示时间函数
+{
+	  unsigned char i=0,x=0;
+	  u16 year_temp;
+	
+	  if(setn==1)DS1302_DateRead(&SysDate);//读时间
+	  year_temp=2000+SysDate.year;
+	  if(setn<6)
+		{
+	  
+	  OLED_ShowCN(i*16+88,0,36,setn+1-2);//测试显示中文：周
+	  switch(SysDate.week)
+    {
+    case 1: 
+			  OLED_ShowCN(i*16+104,0,37,setn+1-2);//测试显示中文：一
+        break;
 
+    case 2: 
+			  OLED_ShowCN(i*16+104,0,38,setn+1-2);//测试显示中文：二
+        break;
+
+    case 3: 
+			  OLED_ShowCN(i*16+104,0,39,setn+1-2);//测试显示中文：三
+        break;
+
+    case 4: 
+			  OLED_ShowCN(i*16+104,0,40,setn+1-2);//测试显示中文：四
+        break;
+
+    case 5: 
+			  OLED_ShowCN(i*16+104,0,i+41,setn+1-2);//测试显示中文：五
+        break;
+
+    case 6: 
+			  OLED_ShowCN(i*16+104,0,42,setn+1-2);//测试显示中文：六
+        break;
+
+    case 7: 
+			  OLED_ShowCN(i*16+104,0,43,setn+1-2);//测试显示中文：日
+        break;
+    }
+    x=0;
+		
+	  OLED_ShowChar((x++)*8,0,SysDate.hour/10+'0',2,setn+1-3);
+	  OLED_ShowChar((x++)*8,0,SysDate.hour%10+'0',2,setn+1-3);
+	  OLED_ShowChar((x++)*8,0,':',2,0);
+	  OLED_ShowChar((x++)*8,0,SysDate.min/10+'0',2,setn+1-4);
+	  OLED_ShowChar((x++)*8,0,SysDate.min%10+'0',2,setn+1-4);
+	  OLED_ShowChar((x++)*8,0,':',2,0);
+	  OLED_ShowChar((x++)*8,0,SysDate.sec/10+'0',2,setn+1-5);
+	  OLED_ShowChar((x++)*8,0,SysDate.sec%10+'0',2,setn+1-5);
+	}
+}

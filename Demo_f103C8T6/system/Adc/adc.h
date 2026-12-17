@@ -6,14 +6,14 @@ extern ADC_HandleTypeDef hadc1;
 // ====================== ADC 通道开关配置 ======================
 // 用哪个写 1，不用写 0
 #define ADC_A0     0    // PA0
-#define ADC_A1     1    // PA1
+#define ADC_A1     0    // PA1
 #define ADC_A2     0    // PA2
 #define ADC_A3     0    // PA3
 #define ADC_A4     0    // PA4
 #define ADC_A5     0    // PA5
 #define ADC_A6     0    // PA6
 #define ADC_A7     0    // PA7
-#define ADC_B0     0    // PB0
+#define ADC_B0     1    // PB0
 #define ADC_B1     0    // PB1
 // ==============================================================
 

@@ -2,34 +2,8 @@
 #include "iic.h"
 
 extern IIC_HardWareTypedef iicmlx90614,iicbmp280,iicsd1306s,iicadxl345,iicmax30102,iicpcf8574,iicina219;
-extern IIC_HardWareTypedef iicmpu6050,iicsht20;
+extern IIC_HardWareTypedef iicmpu6050;
 
-#if(sht20)
-void sht20SCLHi(void)
-{  
-	  HAL_GPIO_WritePin(IICSHT20_GPIO_PORT,IICSHT20_GPIO_SCL,GPIO_PIN_SET);
-}
-
-void sht20SCLLo(void)
-{
-	  HAL_GPIO_WritePin(IICSHT20_GPIO_PORT,IICSHT20_GPIO_SCL,GPIO_PIN_RESET);
-}
-
-void sht20SDAHi(void)
-{
-	  HAL_GPIO_WritePin(IICSHT20_GPIO_PORT,IICSHT20_GPIO_SDA,GPIO_PIN_SET);
-}
-
-void sht20SDALo(void)
-{
-	  HAL_GPIO_WritePin(IICSHT20_GPIO_PORT,IICSHT20_GPIO_SDA,GPIO_PIN_RESET);
-}
-
-uint8_t sht20SDAIn(void)
-{
-	 return HAL_GPIO_ReadPin(IICSHT20_GPIO_PORT,IICSHT20_GPIO_SDA);
-}
-#endif
 #if(mpu6050)
 void mpu6050SCLHi(void)
 {  
@@ -139,7 +113,6 @@ uint8_t max30102SDAIn(void)
 }
 
 #endif
-
 #if(Ina219)
 void Ina219SCLHi(void)
 {  
@@ -318,31 +291,7 @@ void MX_IIC_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 	__HAL_RCC_GPIOC_CLK_ENABLE();
-
-#if(sht20)			
-		/*Configure sht20 : PB11,10-LSCL&LSDA */
 	
-		GPIO_InitStruct.Pin = IICSHT20_GPIO_SCL;
-		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-		GPIO_InitStruct.Pull = GPIO_PULLUP;
-		GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-		HAL_GPIO_Init(IICSHT20_GPIO_PORT, &GPIO_InitStruct);
-	
-		GPIO_InitStruct.Pin = IICSHT20_GPIO_SDA;
-		GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_OD;
-		HAL_GPIO_Init(IICSHT20_GPIO_PORT, &GPIO_InitStruct);
-			
-	
-		iicsht20.sclHi=sht20SCLHi;
-    iicsht20.sclLo=sht20SCLLo;
-    iicsht20.sdaHi=sht20SDAHi;
-    iicsht20.sdaLo=sht20SDALo;
-    iicsht20.sdaIn=sht20SDAIn;
-		
-    iicsht20.sclHi();
-    iicsht20.sdaHi();
-#endif
-
 #if(mpu6050)			
 		/*Configure Ina219 : PB11,10-LSCL&LSDA */
 	

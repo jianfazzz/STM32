@@ -162,9 +162,7 @@ short DS18B20_Get_Temp(void)
     u8 temp;
     u8 TL,TH;
     short tem;
-    DS18B20_Start();           // 开始转换 (发送0x44)
-    delay_ms(750);             // 等待转换完成 (12位分辨率最长750ms)
-    
+    DS18B20_Start();           //开始转换
     DS18B20_Rst();
     DS18B20_Check();	 
     DS18B20_Write_Byte(0xcc);   // skip rom

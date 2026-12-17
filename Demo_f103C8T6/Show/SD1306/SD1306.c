@@ -235,6 +235,60 @@ void OLED_DrawBMP(unsigned char x0,unsigned char y0,unsigned char x1,unsigned ch
 		}
 	}
 }
+/**
+  * @brief  在OLED上直接显示一个整数（不补零、不补空格）
+  * @param  x: 横坐标 (0-127)
+  * @param  y: 纵坐标 (0-7)
+  * @param  num: 要显示的整数（支持负数）
+  * @param  TextSize: 字符大小 (1:6×8, 2:8×16)
+  * @param  mode: 显示模式 (0:正常, 1:反白)
+  * @retval 无
+  */
+void OLED_ShowNum(uint8_t x, uint8_t y, int num, uint8_t TextSize, uint8_t mode)
+{
+    char buf[12];          // 足够容纳 int 范围（例如 -2147483648 共12字符）
+    uint8_t idx = 0;
+    uint32_t n;
+    uint8_t negative = 0;
+    
+    // 处理0的特殊情况
+    if(num == 0) {
+        buf[idx++] = '0';
+        buf[idx] = '\0';
+        OLED_ShowStr(x, y, (uint8_t*)buf, TextSize, mode);
+        return;
+    }
+    
+    // 处理负数
+    if(num < 0) {
+        negative = 1;
+        n = (uint32_t)(-(int32_t)num);  // 避免溢出，如 -2147483648
+    } else {
+        n = (uint32_t)num;
+    }
+    
+    // 逆序提取数字
+    char digits[10];
+    uint8_t digit_cnt = 0;
+    while(n > 0) {
+        digits[digit_cnt++] = '0' + (n % 10);
+        n /= 10;
+    }
+    
+    // 添加负号
+    if(negative) {
+        buf[idx++] = '-';
+    }
+    
+    // 逆序回填数字
+    for(int8_t i = digit_cnt - 1; i >= 0; i--) {
+        buf[idx++] = digits[i];
+    }
+    buf[idx] = '\0';
+    
+    OLED_ShowStr(x, y, (uint8_t*)buf, TextSize, mode);
+}
+
 
 void OLED_ShowCentigrade(unsigned char x, unsigned char y)//显示℃
 {

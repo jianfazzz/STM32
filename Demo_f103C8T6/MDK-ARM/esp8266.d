@@ -44,5 +44,5 @@
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\float.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdarg.h \
   ../Show/SD1306\SD1306.h ../Hardware/esp8266\esp8266.h \
-  ../Hardware/Voltage_measure\volme.h ../Hardware/hc_sr04\HC_SR04.h \
-  ../Hardware/18B20\ds18b20.h ../Hardware/Ina219\ina219.h
+  ../Hardware/mq_level\mqile.h ../Hardware/Sudhumi_level\sudhumile.h \
+  ../Hardware/dht11\dht11.h ../Hardware/mpu6050\MPU6050.h

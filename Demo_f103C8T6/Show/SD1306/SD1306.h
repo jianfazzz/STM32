@@ -35,6 +35,7 @@ void OLED_DrawBMP(uint8_t x0, uint8_t y0, uint8_t x1, uint8_t y1, uint8_t N);
 void OLED_ShowCentigrade(uint8_t x, uint8_t y);
 void OLED_ShowTH(uint8_t x, uint8_t y, uint8_t DATA);
 void OLED_ShowFormatStr(uint8_t x, uint8_t y,  const char* format, ...);
+void OLED_ShowNum(uint8_t x, uint8_t y, int num, uint8_t TextSize, uint8_t mode);
 // 外部字体数据声明
 //extern const uint8_t F6x8[][6];
 //extern const uint8_t F8X16[];
